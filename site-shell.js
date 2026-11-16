@@ -289,14 +289,14 @@
                 </section>
                 <section class="widget">
                     <h2 class="widget-title">📌 Thông tin liên hệ</h2>
-                    <a class="sidebar-card" href="${pageUrl("My_Info/CardVisit_QC.jpg")}" target="_blank" rel="noopener noreferrer">
-                        <img src="${pageUrl("My_Info/CardVisit_QC.jpg")}" alt="Card Visit Tuấn Lương Phạm">
+                    <a class="sidebar-card" href="${pageUrl("Data/Hinh_Anh/CardVisit_QC.jpg")}" target="_blank" rel="noopener noreferrer">
+                        <img src="${pageUrl("Data/Hinh_Anh/CardVisit_QC.jpg")}" alt="Card Visit Tuấn Lương Phạm">
                     </a>
                 </section>
             </aside>
         </div>
         <footer class="site-footer">
-            <p>Phát triển bởi <a href="${pageUrl("My_Info/CardVisit_QC.jpg")}" target="_blank" rel="noopener noreferrer">Tuấn Lương Phạm</a> © 2005-2026.</p>
+            <p>Phát triển bởi <a href="${pageUrl("Data/Hinh_Anh/CardVisit_QC.jpg")}" target="_blank" rel="noopener noreferrer">Tuấn Lương Phạm</a> © 2005-2026.</p>
             <p>Giấy phép số: 2287/GP-BC do Bộ Thông tin - Truyền thông cấp ngày 09/11/2012.</p>
         </footer>
     `;
