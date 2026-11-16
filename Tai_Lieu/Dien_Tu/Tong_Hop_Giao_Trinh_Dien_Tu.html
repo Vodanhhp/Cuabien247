@@ -77,6 +77,37 @@
             gap: 12px;
         }
 
+        .catalog-search {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            margin-bottom: 16px;
+        }
+
+        .catalog-search input {
+            flex: 1;
+            min-width: 0;
+            padding: 10px 14px;
+            border: 1px solid var(--border);
+            border-radius: 999px;
+            font: inherit;
+        }
+
+        .catalog-search input:focus {
+            outline: 2px solid #bfdbfe;
+            border-color: var(--primary);
+        }
+
+        .catalog-search p {
+            color: var(--text-muted);
+            font-size: 12.5px;
+            white-space: nowrap;
+        }
+
+        .doc-card[hidden] {
+            display: none;
+        }
+
         .doc-card {
             display: flex;
             align-items: center;
@@ -129,6 +160,12 @@
             border: 1px solid #fecaca;
         }
 
+        .badge-archive {
+            background: #dcfce7;
+            color: #15803d;
+            border: 1px solid #bbf7d0;
+        }
+
         .doc-info {
             display: flex;
             flex-direction: column;
@@ -170,6 +207,11 @@
 
         @media (max-width: 640px) {
             body { padding: 12px; }
+            .catalog-search {
+                align-items: stretch;
+                flex-direction: column;
+                gap: 6px;
+            }
             .doc-card {
                 flex-direction: column;
                 align-items: flex-start;
@@ -181,12 +223,18 @@
             }
         }
     </style>
+    <script charset="utf-8" defer src="../../site-shell.js"></script>
 </head>
 <body>
 
     <div class="page-header">
         <h1 class="page-title">📘 Giáo Trình Điện Tử - Điện Công Nghiệp</h1>
         <a href="javascript:history.back()" class="btn-back">← Quay lại danh mục</a>
+    </div>
+
+    <div class="catalog-search">
+        <input id="document-search" type="search" placeholder="Tìm theo tên tài liệu hoặc định dạng..." aria-label="Tìm tài liệu">
+        <p id="document-count" aria-live="polite"></p>
     </div>
 
     <div class="doc-list">
@@ -203,7 +251,7 @@
                     </div>
                 </div>
             </div>
-            <a href="https://www.mediafire.com/file/mhw1tozn3hdt5kh/%255B123doc%255D_-_giao-trinh-sua-chua-amplifier-2017-tcn-va-cdn.doc/file" target="_blank" class="btn-download">📥 Tải về</a>
+            <a href="https://www.mediafire.com/file/mhw1tozn3hdt5kh/%255B123doc%255D_-_giao-trinh-sua-chua-amplifier-2017-tcn-va-cdn.doc/file" target="_blank" rel="noopener noreferrer" class="btn-download">📥 Tải về</a>
         </div>
 
         <!-- Tài liệu 2 -->
@@ -218,7 +266,7 @@
                     </div>
                 </div>
             </div>
-            <a href="https://www.mediafire.com/file/vg5befm2k899ata/Gi%25C3%25A1o_tr%25C3%25ACnh_%25C4%2590i%25E1%25BB%2587n_-_%25C4%2590i%25E1%25BB%2587n_t%25E1%25BB%25AD.docx/file" target="_blank" class="btn-download">📥 Tải về</a>
+            <a href="https://www.mediafire.com/file/vg5befm2k899ata/Gi%25C3%25A1o_tr%25C3%25ACnh_%25C4%2590i%25E1%25BB%2587n_-_%25C4%2590i%25E1%25BB%2587n_t%25E1%25BB%25AD.docx/file" target="_blank" rel="noopener noreferrer" class="btn-download">📥 Tải về</a>
         </div>
 
         <!-- Tài liệu 3 -->
@@ -233,7 +281,7 @@
                     </div>
                 </div>
             </div>
-            <a href="http://www.mediafire.com/file/df5fbneglnkk8ng/106-giao-trinh-modun-bao-ve-ro-le-thuoc-dien-cong-nghiep-cao-dang-nghe.doc/file" target="_blank" class="btn-download">📥 Tải về</a>
+            <a href="https://www.mediafire.com/file/df5fbneglnkk8ng/106-giao-trinh-modun-bao-ve-ro-le-thuoc-dien-cong-nghiep-cao-dang-nghe.doc/file" target="_blank" rel="noopener noreferrer" class="btn-download">📥 Tải về</a>
         </div>
 
         <!-- Tài liệu 4 -->
@@ -248,7 +296,7 @@
                     </div>
                 </div>
             </div>
-            <a href="http://www.mediafire.com/file/iwneat5ryvw59ek/101-ngan-mach-trong-he-thong-dien-la-van-ut.pdf/file" target="_blank" class="btn-download">📥 Tải về</a>
+            <a href="https://www.mediafire.com/file/iwneat5ryvw59ek/101-ngan-mach-trong-he-thong-dien-la-van-ut.pdf/file" target="_blank" rel="noopener noreferrer" class="btn-download">📥 Tải về</a>
         </div>
 
         <!-- Tài liệu 5 -->
@@ -263,10 +311,147 @@
                     </div>
                 </div>
             </div>
-            <a href="http://www.mediafire.com/file/f8d5py18rwekecl/105-giao-trinh-modun-may-dien-2-thuoc-dien-cong-nghiep-cao-dang-nghe.doc/file" target="_blank" class="btn-download">📥 Tải về</a>
+            <a href="https://www.mediafire.com/file/f8d5py18rwekecl/105-giao-trinh-modun-may-dien-2-thuoc-dien-cong-nghiep-cao-dang-nghe.doc/file" target="_blank" rel="noopener noreferrer" class="btn-download">📥 Tải về</a>
         </div>
 
     </div>
+
+    <script>
+        const mediaFireDocuments = [
+            ["1 giao-trinh-vi-dieu-khien-8051--assembly.rar", "1.98 MB", "https://www.mediafire.com/file/9uhbikp10uza2je/1_giao-trinh-vi-dieu-khien-8051--assembly.rar/file"],
+            ["10 do-an-thiet-ke-khoi-dong-tu-(contactor).doc", "1009.50 KB", "https://www.mediafire.com/file/iamke8ho0kvbp2t/10_do-an-thiet-ke-khoi-dong-tu-%2528contactor%2529.doc/file"],
+            ["100-van-hanh-he-thong-dien-tran-quang-khanh.rar", "11.14 MB", "https://www.mediafire.com/file/ecbsi5l9spbj39f/100-van-hanh-he-thong-dien-tran-quang-khanh.rar/file"],
+            ["102-van-hanh-he-thong-dien-dai-hoc-dien-luc.ppt", "2.06 MB", "https://www.mediafire.com/file/qma19w957fvf1y4/102-van-hanh-he-thong-dien-dai-hoc-dien-luc.ppt/file"],
+            ["103-ngan-mach-trong-he-thong-dien-dh-dien-luc.pdf", "555.95 KB", "https://www.mediafire.com/file/a9ns97niw61uj2v/103-ngan-mach-trong-he-thong-dien-dh-dien-luc.pdf/file"],
+            ["104-giao-trinh-modun-may-dien-1-thuoc-dien-cong-nghiep-cao-dang-nghe.rar", "11.72 MB", "https://www.mediafire.com/file/bzierl3k4ffuoig/104-giao-trinh-modun-may-dien-1-thuoc-dien-cong-nghiep-cao-dang-nghe.rar/file"],
+            ["107-giao-trinh-modun-ky-thuat-lap-dat-dien-thuoc-dien-cong-nghiep-cao-dang-nghe.rar", "13.50 MB", "https://www.mediafire.com/file/0yl8rchqgkn5ghj/107-giao-trinh-modun-ky-thuat-lap-dat-dien-thuoc-dien-cong-nghiep-cao-dang-nghe.rar/file"],
+            ["108-giao-trinh-modun-trang-bi-dien-1-thuoc-dien-cong-nghiep-cao-dang-nghe.doc", "9.73 MB", "https://www.mediafire.com/file/j82zzvo69exekx9/108-giao-trinh-modun-trang-bi-dien-1-thuoc-dien-cong-nghiep-cao-dang-nghe.doc/file"],
+            ["109-giao-trinh-modun-trang-bi-dien-2-thuoc-dien-cong-nghiep-cao-dang-nghe.doc", "9.96 MB", "https://www.mediafire.com/file/yl4djdaviiqcld1/109-giao-trinh-modun-trang-bi-dien-2-thuoc-dien-cong-nghiep-cao-dang-nghe.doc/file"],
+            ["11 vi-dieu-khien-89c51-cho-nguoi-moi-bat-dau.rar", "751.92 KB", "https://www.mediafire.com/file/makf0neczvlgg8y/11_vi-dieu-khien-89c51-cho-nguoi-moi-bat-dau.rar/file"],
+            ["110-giao-trinh-lap-trinh-vi-dieu-khien-thuoc-dien-cong-nghiep-cao-dang-nghe.doc", "3.66 MB", "https://www.mediafire.com/file/ht6hhooc14hmf2m/110-giao-trinh-lap-trinh-vi-dieu-khien-thuoc-dien-cong-nghiep-cao-dang-nghe.doc/file"],
+            ["111-giao-trinh-thiet-bi-dien-gia-dung-thuoc-dien-cong-nghiep-cao-dang-nghe.doc", "2.97 MB", "https://www.mediafire.com/file/bcb37cmwtfi8y2t/111-giao-trinh-thiet-bi-dien-gia-dung-thuoc-dien-cong-nghiep-cao-dang-nghe.doc/file"],
+            ["112-giao-trinh-ky-thuat-lanh-thuoc-dien-cong-nghiep-cao-dang-nghe.rar", "22.18 MB", "https://www.mediafire.com/file/e0js5lr7k6qlykp/112-giao-trinh-ky-thuat-lanh-thuoc-dien-cong-nghiep-cao-dang-nghe.rar/file"],
+            ["12 mang-truyen-thong-cong-nghiep-bkdn.rar", "2.34 MB", "https://www.mediafire.com/file/30p56fo444k2uzk/12_mang-truyen-thong-cong-nghiep-bkdn.rar/file"],
+            ["13 co-ban-dong-co-buoc-va-servo.rar", "1.60 MB", "https://www.mediafire.com/file/6nndf3c3w6ugtkq/13_co-ban-dong-co-buoc-va-servo.rar/file"],
+            ["14 mach-dien-tu-tuong-tu-(diode,-bjt,-opam).rar", "2.18 MB", "https://www.mediafire.com/file/6b6mgl4hteutj28/14_mach-dien-tu-tuong-tu-%2528diode%252C-bjt%252C-opam%2529.rar/file"],
+            ["15 xu-ly-tin-hieu-so-doan-hoa-minh.rar", "7.96 MB", "https://www.mediafire.com/file/1nszrc7sw47pez9/15_xu-ly-tin-hieu-so-doan-hoa-minh.rar/file"],
+            ["16 truyen-dong-dien-tu-dong-dh-bk-da-nang.rar", "1.45 MB", "https://www.mediafire.com/file/hd6lgfhw89gds2p/16_truyen-dong-dien-tu-dong-dh-bk-da-nang.rar/file"],
+            ["17 ngan-mach-dien-tu.rar", "1.61 MB", "https://www.mediafire.com/file/dxsgg12i1howx41/17_ngan-mach-dien-tu.rar/file"],
+            ["18 ky-thuat-cao-ap.rar", "723.51 KB", "https://www.mediafire.com/file/qbwg3vigh5n6uul/18_ky-thuat-cao-ap.rar/file"],
+            ["19 ky-thuat-xung-nguyen-trong-hai.rar", "1.89 MB", "https://www.mediafire.com/file/7qer7j8emty4l36/19_ky-thuat-xung-nguyen-trong-hai.rar/file"],
+            ["2 quang-dien-tu-va-quang-dien.rar", "576.46 KB", "https://www.mediafire.com/file/57bp5alzlbuuppn/2_quang-dien-tu-va-quang-dien.rar/file"],
+            ["20 thiet-bi-dien.rar", "2.70 MB", "https://www.mediafire.com/file/cx73gdhmr5jqu8m/20_thiet-bi-dien.rar/file"],
+            ["21 matlab-co-ban-va-toantap.rar", "2.63 MB", "https://www.mediafire.com/file/7enrrdn4hxjs7p1/21_matlab-co-ban-va-toantap.rar/file"],
+            ["22 khi-cu-dien.rar", "832.94 KB", "https://www.mediafire.com/file/sbbgmzslqy53nty/22_khi-cu-dien.rar/file"],
+            ["23 ky-thuat-mach-dien-tu-tran-tien-phuoc.rar", "3.45 MB", "https://www.mediafire.com/file/wofn5trhk57hcxz/23_ky-thuat-mach-dien-tu-tran-tien-phuoc.rar/file"],
+            ["24 ky-thuat-chieu-sang-vu-hung-cuong.rar", "9.40 MB", "https://www.mediafire.com/file/a1vd29f78m2jnom/24_ky-thuat-chieu-sang-vu-hung-cuong.rar/file"],
+            ["34 thiet-bi-dien-le-thanh-bac.rar", "2.82 MB", "https://www.mediafire.com/file/8krys3uoa3quibo/34_thiet-bi-dien-le-thanh-bac.rar/file"],
+            ["35 huong-dan-tinh-toan-thiet-ke-thiet-bi-dien-le-thanh-bac.pdf", "2.19 MB", "https://www.mediafire.com/file/ej9rlfxf4a25uim/35_huong-dan-tinh-toan-thiet-ke-thiet-bi-dien-le-thanh-bac.pdf/file"],
+            ["36 cong-nghe-vi-dien-tu.rar", "6.79 MB", "https://www.mediafire.com/file/u30ny9hbbgt99h2/36_cong-nghe-vi-dien-tu.rar/file"],
+            ["37 ky-thuat-do-luong-_le-quoc-huy.rar", "19.96 MB", "https://www.mediafire.com/file/fczad9d7rj54ow0/37_ky-thuat-do-luong-_le-quoc-huy.rar/file"],
+            ["38 mang-va-thiet-bi-sieu-cao-dinh-thanh-viet.rar", "615.87 KB", "https://www.mediafire.com/file/wxzbv6rju1dc0af/38_mang-va-thiet-bi-sieu-cao-dinh-thanh-viet.rar/file"],
+            ["39 duong-day-dai-sieu-cao-ap-va-he-thong-tai-dien.pdf", "470.20 KB", "https://www.mediafire.com/file/r0pd8zmgg64c5u0/39_duong-day-dai-sieu-cao-ap-va-he-thong-tai-dien.pdf/file"],
+            ["4 dien-cong-nghiep-ts--nguyen-be.rar", "13.76 MB", "https://www.mediafire.com/file/9ihg21b9d6sgkwy/4_dien-cong-nghiep-ts--nguyen-be.rar/file"],
+            ["40 giao-trinh-thiet-ke-may-bien-ap-dien-luc-phan-tu-thu.zip", "8.41 MB", "https://www.mediafire.com/file/b67repavdw79smv/40_giao-trinh-thiet-ke-may-bien-ap-dien-luc-phan-tu-thu.zip/file"],
+            ["41-ngan-mach-trong-mach-dien.rar", "1.16 MB", "https://www.mediafire.com/file/2upere2dkwl0p6i/41_ngan-mach-trong-mach-dien.rar/file"],
+            ["43-co-so-ky-thuat-do-luong-dien-tu-pgs-vu-quy-diem.rar", "6.15 MB", "https://www.mediafire.com/file/47ogk56zrp9krxy/43-co-so-ky-thuat-do-luong-dien-tu-pgs-vu-quy-diem.rar/file"],
+            ["44-bao-duong-ky-thuat-dien-tu.rar.rar", "3.40 MB", "https://www.mediafire.com/file/i139gkl868lp2za/44_bao-duong-ky-thuat-dien-tu.rar.rar/file"],
+            ["45-mo-hinh-hoa-may-dien.rar", "1.24 MB", "https://www.mediafire.com/file/5b15caxwd7woavu/45_mo-hinh-hoa-may-dien.rar/file"],
+            ["47-mach-dien-tu-(tong-hop).rar", "9.58 MB", "https://www.mediafire.com/file/xctdecj4qwyybgk/47-mach-dien-tu-%2528tong-hop%2529.rar/file"],
+            ["48-thong-tin-va-dieu-do-trong-he-thong-dien-dh-bk-da-nang.rar", "1.12 MB", "https://www.mediafire.com/file/2o3vom4hdvtvz1d/48-thong-tin-va-dieu-do-trong-he-thong-dien-dh-bk-da-nang.rar/file"],
+            ["49-ky-thuat-so-nguyen-trung-lap.rar", "3.13 MB", "https://www.mediafire.com/file/juto934vqxlbohe/49-ky-thuat-so-nguyen-trung-lap.rar/file"],
+            ["5 ky-thuat-cam-bien-ts-nguyen-thi-lan-huong.rar", "4.15 MB", "https://www.mediafire.com/file/5hooelc6qt0vy4n/5_ky-thuat-cam-bien-ts-nguyen-thi-lan-huong.rar/file"],
+            ["50-giao-trinh-dien-tu-can-ban-truong-minh-toi.pdf", "346.06 KB", "https://www.mediafire.com/file/i6zqbyjv516rbc5/50-giao-trinh-dien-tu-can-ban-truong-minh-toi.pdf/file"],
+            ["51-chuc-nang-va-ghep-noi-adc-0809.rar", "473.19 KB", "https://www.mediafire.com/file/q6e4ya3m7s94n24/51-chuc-nang-va-ghep-noi-adc-0809.rar/file"],
+            ["52-cac-dang-hu-hong-tinh-trang-lam-viec-bao-ve-cho-may-phat-dien.pdf", "662.96 KB", "https://www.mediafire.com/file/rg2z7zrotkqn572/52-cac-dang-hu-hong-tinh-trang-lam-viec-bao-ve-cho-may-phat-dien.pdf/file"],
+            ["53-co-so-va-lap-trinh-su-dung-matlab.rar", "3.72 MB", "https://www.mediafire.com/file/e8w8924lo1wur4e/53-co-so-va-lap-trinh-su-dung-matlab.rar/file"],
+            ["54-do-luong-dien-va-cam-bien-do-luong-nguyen-van-hoa.rar", "25.90 MB", "https://www.mediafire.com/file/uben2o0tkv3i9m6/54-do-luong-dien-va-cam-bien-do-luong-nguyen-van-hoa.rar/file"],
+            ["55-thuc-hanh-matlab-[dh-khoa-hoc-tu-nhien-hcm].pdf", "2.97 MB", "https://www.mediafire.com/file/3f63yg2106eplth/55-thuc-hanh-matlab-%255Bdh-khoa-hoc-tu-nhien-hcm%255D.pdf/file"],
+            ["56-dien-tu-so-hvcnbc-vien-thong.pdf", "1.69 MB", "https://www.mediafire.com/file/efbnuskpas6968c/56-dien-tu-so-hvcnbc-vien-thong.pdf/file"],
+            ["57-vi-dieu-khien-avr-atmega128--[le-trung-thang].pdf", "2.36 MB", "https://www.mediafire.com/file/7jahpryv7zlqte1/57-vi-dieu-khien-avr-atmega128--%255Ble-trung-thang%255D.pdf/file"],
+            ["58-bai-giang-ve--8501-(slide).rar", "1.47 MB", "https://www.mediafire.com/file/i5eaq3zgc30aqep/58-bai-giang-ve--8501-%2528slide%2529.rar/file"],
+            ["59-huong-dan-thuc-hanh,-lap-rap-tren-vi-xu-ly-8501-le-duy-phi.pdf", "2.25 MB", "https://www.mediafire.com/file/8449u43xc80b1tf/59-huong-dan-thuc-hanh%252C-lap-rap-tren-vi-xu-ly-8501-le-duy-phi.pdf/file"],
+            ["6 ky-thuat-xung-so.rar", "5.35 MB", "https://www.mediafire.com/file/pldlfyaxc2h1zsb/6_ky-thuat-xung-so.rar/file"],
+            ["60-do-luong-va-dieu-khien-tu-xa-[dh-bk-da-nang].pdf", "838.67 KB", "https://www.mediafire.com/file/rmmcnrv1ntxtved/60-do-luong-va-dieu-khien-tu-xa-%255Bdh-bk-da-nang%255D.pdf/file"],
+            ["25 cau-kien-dien-tu-du-quang-binh.rar", "5.59 MB", "https://www.mediafire.com/file/9szhusoch0t4gh1/25_cau-kien-dien-tu-du-quang-binh.rar/file"],
+            ["26 do-luong-dien-tu-du-quang-binh.pdf", "2.26 MB", "https://www.mediafire.com/file/axhp1rtbpjqyn05/26_do-luong-dien-tu-du-quang-binh.pdf/file"],
+            ["27 nguyen-ly-ky-thuat-dien-tu-tran-quang-vinh-chu-van-an.pdf", "3.25 MB", "https://www.mediafire.com/file/kwhkm0ovmoui3cu/27_nguyen-ly-ky-thuat-dien-tu-tran-quang-vinh-chu-van-an.pdf/file"],
+            ["28 ki-thuat-mach-dien-tu-dao-thanh-toan-pham-thanh-huyen.pdf", "1.59 MB", "https://www.mediafire.com/file/1f0tn6gqljbllu4/28_ki-thuat-mach-dien-tu-dao-thanh-toan-pham-thanh-huyen.pdf/file"],
+            ["29 ly-thuyet-mach-dien-nguyen-trung-lap.rar", "3.36 MB", "https://www.mediafire.com/file/y4wv0333x7qibpn/29_ly-thuyet-mach-dien-nguyen-trung-lap.rar/file"],
+            ["3 co-so-ki-thuat-dien-_dh-bk-hn.rar", "5.46 MB", "https://www.mediafire.com/file/h3w0yp9gene01db/3_co-so-ki-thuat-dien-_dh-bk-hn.rar/file"],
+            ["30 an-toan-dien-dh-bk-da-nang.rar", "1.73 MB", "https://www.mediafire.com/file/ji6u0ae5t7xmah5/30_an-toan-dien-dh-bk-da-nang.rar/file"],
+            ["31 linh-kien-dien-tu-truong-van-tam.pdf", "2.12 MB", "https://www.mediafire.com/file/2cj2jjkb7ojbck5/31_linh-kien-dien-tu-truong-van-tam.pdf/file"],
+            ["32 ky-thua-vi-dieu-khien-lam-tang-duc-le-tien-dung.rar", "1.94 MB", "https://www.mediafire.com/file/ue24amzjaxmvada/32_ky-thua-vi-dieu-khien-lam-tang-duc-le-tien-dung.rar/file"],
+            ["33 may-dien-dh-bk-da-nang.rar", "4.81 MB", "https://www.mediafire.com/file/vcziebt8jyektlo/33_may-dien-dh-bk-da-nang.rar/file"],
+            ["42-ki-thuat-dien-nguyen-tuan-hung.pdf", "4.15 MB", "https://www.mediafire.com/file/yruy465j0ty9a9g/42-ki-thuat-dien-nguyen-tuan-hung.pdf/file"]
+        ];
+
+        mediaFireDocuments.sort((left, right) => Number(left[0].match(/^\d+/)[0]) - Number(right[0].match(/^\d+/)[0]));
+
+        const documentList = document.querySelector('.doc-list');
+
+        for (const [fileName, size, url] of mediaFireDocuments) {
+            const extension = fileName.split('.').pop().toUpperCase();
+            const title = fileName.replace(/\.[^.]+$/, '').replace(/[-_]+/g, ' ').replace(/\s+/g, ' ').trim();
+            const card = document.createElement('div');
+            card.className = 'doc-card';
+
+            const left = document.createElement('div');
+            left.className = 'doc-left';
+
+            const badge = document.createElement('div');
+            badge.className = `file-badge ${extension === 'PDF' ? 'badge-pdf' : ['DOC', 'DOCX'].includes(extension) ? 'badge-doc' : 'badge-archive'}`;
+            badge.textContent = extension;
+
+            const info = document.createElement('div');
+            info.className = 'doc-info';
+
+            const heading = document.createElement('h3');
+            heading.className = 'doc-title';
+            heading.textContent = title;
+
+            const meta = document.createElement('div');
+            meta.className = 'doc-meta';
+            const format = document.createElement('span');
+            format.textContent = `📂 Định dạng: ${extension}`;
+            const fileSize = document.createElement('span');
+            fileSize.textContent = `💾 Dung lượng: ${size}`;
+            meta.append(format, fileSize);
+
+            info.append(heading, meta);
+            left.append(badge, info);
+
+            const download = document.createElement('a');
+            download.href = url;
+            download.target = '_blank';
+            download.rel = 'noopener noreferrer';
+            download.className = 'btn-download';
+            download.textContent = '📥 Tải về';
+
+            card.append(left, download);
+            documentList.append(card);
+        }
+
+        const searchInput = document.getElementById('document-search');
+        const documentCount = document.getElementById('document-count');
+        const documentCards = Array.from(documentList.querySelectorAll('.doc-card'));
+
+        function filterDocuments() {
+            const query = searchInput.value.trim().toLocaleLowerCase('vi');
+            let visibleCount = 0;
+
+            for (const card of documentCards) {
+                const matches = card.textContent.toLocaleLowerCase('vi').includes(query);
+                card.hidden = !matches;
+                if (matches) visibleCount++;
+            }
+
+            documentCount.textContent = `Hiển thị ${visibleCount}/${documentCards.length} tài liệu`;
+        }
+
+        searchInput.addEventListener('input', filterDocuments);
+        filterDocuments();
+    </script>
 
 </body>
 </html>
