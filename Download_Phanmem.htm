@@ -1,227 +1,109 @@
 <!DOCTYPE html>
 <html lang="vi">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Tổng Hợp Những Phần Mềm Hay | CuaBien247</title>
-    <style>
-        :root {
-            --primary: #2563eb;
-            --primary-hover: #1d4ed8;
-            --bg-page: #ffffff;
-            --bg-card: #f8fafc;
-            --text-dark: #1e293b;
-            --text-muted: #64748b;
-            --border: #e2e8f0;
-            --radius: 10px;
-        }
-
-        * {
-            box-sizing: border-box;
-            margin: 0;
-            padding: 0;
-        }
-
-        body {
-            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
-            background-color: var(--bg-page);
-            color: var(--text-dark);
-            line-height: 1.5;
-            font-size: 14.5px;
-            padding: 20px;
-        }
-
-        .page-header {
-            display: flex;
-            align-items: center;
-            justify-content: space-between;
-            flex-wrap: wrap;
-            gap: 12px;
-            margin-bottom: 20px;
-            padding-bottom: 12px;
-            border-bottom: 2px solid #eff6ff;
-        }
-
-        .page-title {
-            font-size: 20px;
-            font-weight: 700;
-            color: var(--text-dark);
-            display: flex;
-            align-items: center;
-            gap: 8px;
-        }
-
-        .btn-back {
-            display: inline-flex;
-            align-items: center;
-            gap: 6px;
-            background: #eff6ff;
-            color: var(--primary);
-            border: 1px solid #bfdbfe;
-            text-decoration: none;
-            padding: 7px 14px;
-            border-radius: 999px;
-            font-size: 13px;
-            font-weight: 600;
-            transition: all 0.2s ease;
-        }
-
-        .btn-back:hover {
-            background: var(--primary);
-            color: #ffffff;
-        }
-
-        .soft-list {
-            display: flex;
-            flex-direction: column;
-            gap: 16px;
-        }
-
-        .soft-card {
-            display: flex;
-            align-items: center;
-            justify-content: space-between;
-            gap: 18px;
-            padding: 16px;
-            background: var(--bg-card);
-            border: 1px solid var(--border);
-            border-radius: var(--radius);
-            transition: all 0.2s ease;
-        }
-
-        .soft-card:hover {
-            background: #ffffff;
-            border-color: var(--primary);
-            box-shadow: 0 4px 12px rgba(37, 99, 235, 0.08);
-            transform: translateY(-2px);
-        }
-
-        .soft-thumb {
-            width: 160px;
-            height: 110px;
-            flex-shrink: 0;
-            background: #ffffff;
-            border: 1px solid var(--border);
-            border-radius: 8px;
-            padding: 4px;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            overflow: hidden;
-        }
-
-        .soft-thumb img {
-            width: 100%;
-            height: 100%;
-            object-fit: cover;
-            border-radius: 4px;
-        }
-
-        .soft-info {
-            flex: 1;
-            display: flex;
-            flex-direction: column;
-            gap: 6px;
-        }
-
-        .soft-title {
-            font-size: 16px;
-            font-weight: 700;
-            color: var(--text-dark);
-        }
-
-        .soft-desc {
-            font-size: 13.5px;
-            color: var(--text-muted);
-            text-align: justify;
-            line-height: 1.5;
-        }
-
-        .btn-more {
-            display: inline-flex;
-            align-items: center;
-            gap: 6px;
-            background: var(--primary);
-            color: #ffffff;
-            text-decoration: none;
-            padding: 9px 18px;
-            border-radius: 999px;
-            font-size: 13px;
-            font-weight: 600;
-            white-space: nowrap;
-            transition: background 0.2s ease;
-            flex-shrink: 0;
-        }
-
-        .btn-more:hover {
-            background: var(--primary-hover);
-        }
-
-        @media (max-width: 680px) {
-            body { padding: 12px; }
-            .soft-card {
-                flex-direction: column;
-                align-items: flex-start;
-                gap: 12px;
-            }
-            .soft-thumb {
-                width: 100%;
-                height: 150px;
-            }
-            .btn-more {
-                width: 100%;
-                justify-content: center;
-            }
-        }
-    </style>
-    <script charset="utf-8" defer src="site-shell.js"></script>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Phần mềm | CuaBien247</title>
+  <script charset="utf-8" defer src="site-shell.js?v=20261206-3"></script>
+  <style>
+    .software-intro{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;margin:0 0 18px;padding:15px 17px;background:#f2f8f5;border:1px solid #dcebe4;border-radius:10px}
+    .software-intro p{margin:0;color:#52675f;font-size:12px}
+    .software-count{font-size:11px;font-weight:700;color:#176b5c;background:#e2f2eb;padding:6px 10px;border-radius:20px;white-space:nowrap}
+    .software-list{display:grid;grid-template-columns:1fr;gap:13px}
+    .software-card{display:grid;grid-template-columns:176px minmax(0,1fr) auto;gap:17px;align-items:center;padding:14px;background:#fff;border:1px solid #e6ece9;border-radius:11px;box-shadow:0 3px 12px #163d3308;transition:border-color .15s,box-shadow .15s}
+    .software-card:hover{border-color:#a7cfc1;box-shadow:0 5px 16px #163d3315}
+    .software-thumb{width:176px;height:118px;display:flex;align-items:center;justify-content:center;overflow:hidden;border:1px solid #e6ece9;border-radius:8px;background:#f7faf9}
+    .software-thumb img{width:100%;height:100%;object-fit:contain}
+    .software-info{min-width:0}
+    .software-title{font-size:15px;font-weight:700;line-height:1.45;margin:0 0 6px;color:#176b5c}
+    .software-desc{font-size:12px;line-height:1.7;color:#5f7268;margin:0 0 8px;text-align:justify}
+    .software-meta{display:flex;gap:8px;align-items:center;flex-wrap:wrap;font-size:10px;color:#71847c}
+    .software-author{font-weight:700;color:#176b5c;background:#e9f7f0;padding:3px 8px;border-radius:20px}
+    .software-link{display:inline-flex;align-items:center;justify-content:center;gap:6px;padding:9px 13px;border-radius:8px;background:#176b5c;color:#fff!important;text-decoration:none!important;font-size:11px;font-weight:700;white-space:nowrap}
+    .software-link:hover{background:#10594c;color:#fff!important}
+    .software-note{margin-top:16px;padding:11px 13px;background:#fafcfb;border:1px solid #e6ece9;border-radius:9px;color:#6b7c75;font-size:11px;line-height:1.6}
+    @media(max-width:760px){.software-card{grid-template-columns:118px minmax(0,1fr);gap:12px}.software-thumb{width:118px;height:94px}.software-link{grid-column:2;justify-self:start}.software-title{font-size:13px}.software-desc{font-size:11px}}
+    @media(max-width:430px){.software-card{grid-template-columns:1fr}.software-thumb{width:100%;height:155px}.software-link{grid-column:1;width:100%}}
+  </style>
 </head>
 <body>
+  <section class="software-intro">
+    <p>Danh mục phần mềm và tiện ích được giới thiệu từ Lehait.net. Chọn <strong>Xem bài viết</strong> để đọc hướng dẫn, thông tin phiên bản và truy cập liên kết tải do tác giả cung cấp.</p>
+    <span class="software-count">07 PHẦN MỀM</span>
+  </section>
 
-    <div class="page-header">
-        <h1 class="page-title">💻 Tổng Hợp Những Phần Mềm Hay & Tiện Ích</h1>
-        <a href="javascript:history.back()" class="btn-back">← Quay lại danh mục</a>
-    </div>
+  <section class="software-list" aria-label="Danh sách phần mềm">
+    <article class="software-card">
+      <a class="software-thumb" href="https://lehait.net/office-deploy-wizard-cong-cu-cai-dat-microsoft-office/" target="_blank" rel="noopener"><img src="https://lehait.net/wp-content/uploads/2025/12/Office.deploy.wizard.jpg" alt="Giao diện Office Deploy Wizard" loading="lazy"></a>
+      <div class="software-info">
+        <h2 class="software-title">Office Deploy Wizard – Công cụ cài đặt Microsoft Office</h2>
+        <p class="software-desc">Công cụ dựa trên Office Deployment Tool (ODT), hỗ trợ tùy chỉnh phiên bản Office, kiến trúc 32-bit/64-bit, ngôn ngữ và các thành phần cần cài đặt. Hỗ trợ triển khai Microsoft Office, Visio và Project theo nhu cầu.</p>
+        <div class="software-meta"><span class="software-author">Tác giả: Lê Hà</span><span>08/02/2025</span></div>
+      </div>
+      <a class="software-link" href="https://lehait.net/office-deploy-wizard-cong-cu-cai-dat-microsoft-office/" target="_blank" rel="noopener">↗ Xem bài viết</a>
+    </article>
 
-    <div class="soft-list">
+    <article class="software-card">
+      <a class="software-thumb" href="https://lehait.net/nhv-boot-2025/" target="_blank" rel="noopener"><img src="https://lehait.net/wp-content/uploads/2021/05/nhv-boot-2023.1.jpg" alt="Giao diện bộ công cụ NHV Boot" loading="lazy"></a>
+      <div class="software-info">
+        <h2 class="software-title">NHV Boot 2025 – Bộ công cụ cứu hộ máy tính</h2>
+        <p class="software-desc">Bộ công cụ cứu hộ máy tính với môi trường WinPE, hỗ trợ xử lý sự cố, quản lý phân vùng, sao lưu và phục hồi hệ thống. Bài viết có hình ảnh minh họa cùng hướng dẫn tạo USB Boot và HDD Box.</p>
+        <div class="software-meta"><span class="software-author">Tác giả: Lê Hà</span><span>09/05/2023 · Bài viết cập nhật NHV Boot 2025</span></div>
+      </div>
+      <a class="software-link" href="https://lehait.net/nhv-boot-2025/" target="_blank" rel="noopener">↗ Xem bài viết</a>
+    </article>
 
-        <!-- Phần mềm 1: PDF-XChange Viewer -->
-        <div class="soft-card">
-            <div class="soft-thumb">
-                <img src="Data/Hinh_Anh/pdfxchange.jpg" alt="PDF-XChange Viewer">
-            </div>
-            <div class="soft-info">
-                <h3 class="soft-title">PDF-XChange Viewer - Phần mềm xem và chỉnh sửa file PDF</h3>
-                <p class="soft-desc">PDF-XChange Viewer 2.5.322.10 là một ứng dụng xem file PDF trên Windows với dung lượng nhỏ gọn hơn Adobe Acrobat Reader và được xem là phiên bản nâng cao của Foxit Reader. Chức năng chính là đọc file PDF với tốc độ cực nhanh, hỗ trợ đầy đủ mọi định dạng tài liệu PDF.</p>
-            </div>
-            <a href="https://download.com.vn/pdf-xchange-viewer-32-bit-5766" target="_blank" class="btn-more">👁 Xem thêm</a>
-        </div>
+    <article class="software-card">
+      <a class="software-thumb" href="https://lehait.net/dism-10-1-1002-1-quan-ly-toi-uu-he-thong-may-tinh/" target="_blank" rel="noopener"><img src="https://lehait.net/wp-content/uploads/2022/05/Dism.png" alt="Giao diện Dism++" loading="lazy"></a>
+      <div class="software-info">
+        <h2 class="software-title">Dism++ 10.1.1002.1 – Quản lý và tối ưu hệ thống</h2>
+        <p class="software-desc">Tiện ích quản lý và tối ưu Windows, hỗ trợ dọn dẹp tệp tạm, bộ nhớ đệm, nhật ký, quản lý driver, ứng dụng, cập nhật, mục khởi động và xử lý các tệp ảnh hệ điều hành.</p>
+        <div class="software-meta"><span class="software-author">Tác giả: Lê Hà</span><span>17/05/2022</span></div>
+      </div>
+      <a class="software-link" href="https://lehait.net/dism-10-1-1002-1-quan-ly-toi-uu-he-thong-may-tinh/" target="_blank" rel="noopener">↗ Xem bài viết</a>
+    </article>
 
-        <!-- Phần mềm 2: Proteus 8.9 -->
-        <div class="soft-card">
-            <div class="soft-thumb">
-                <img src="Data/Hinh_Anh/Proteus8.jpg" alt="Proteus 8.9">
-            </div>
-            <div class="soft-info">
-                <h3 class="soft-title">Proteus 8.9 - Phần mềm vẽ mạch và chạy mô phỏng Điện tử</h3>
-                <p class="soft-desc">Proteus 8.9 là bộ phần mềm chuyên dụng hàng đầu dành cho dân kỹ thuật điện tử dùng để vẽ sơ đồ nguyên lý (ISIS), thiết kế mạch in chuyên nghiệp (ARES) và mô phỏng hoạt động của vi điều khiển cùng các linh kiện điện tử trực quan theo thời gian thực.</p>
-            </div>
-            <a href="Download/Softwares/proteus_8.htm" target="_self" class="btn-more">👁 Xem thêm</a>
-        </div>
+    <article class="software-card">
+      <a class="software-thumb" href="https://lehait.net/update-control-2-0-cong-cu-tat-update-tren-windows-10-11/" target="_blank" rel="noopener"><img src="https://lehait.net/wp-content/uploads/2021/02/update.control.2.0.png" alt="Giao diện Update Control 2.0" loading="lazy"></a>
+      <div class="software-info">
+        <h2 class="software-title">Update Control 2.0 – Công cụ quản lý Windows Update</h2>
+        <p class="software-desc">Tiện ích giúp bật hoặc tắt nhanh Windows Update trên Windows 10/11. Bài viết hướng dẫn chạy công cụ với quyền Administrator và thay đổi trạng thái cập nhật.</p>
+        <div class="software-meta"><span class="software-author">Tác giả: Lê Hà</span><span>20/02/2021</span></div>
+      </div>
+      <a class="software-link" href="https://lehait.net/update-control-2-0-cong-cu-tat-update-tren-windows-10-11/" target="_blank" rel="noopener">↗ Xem bài viết</a>
+    </article>
 
-        <!-- Phần mềm 3: Internet Download Manager (IDM) (Bạn nhớ thay link href của trang chi tiết IDM từ file gốc vào chỗ href="#" bên dưới) -->
-        <div class="soft-card">
-            <div class="soft-thumb">
-                <img src="http://taimienphi.vn/tmp/cf/images/2018/11/ba/download-idm-2018.jpg" alt="Internet Download Manager (IDM)">
-            </div>
-            <div class="soft-info">
-                <h3 class="soft-title">Internet Download Manager (IDM) - Tải file tốc độ cao, hỗ trợ mọi định dạng</h3>
-                <p class="soft-desc">Internet Download Manager (IDM) giúp bạn tăng tốc độ tải nhiều file và định dạng từ Internet về máy tính như Video, EXE, RAR, ZIP... IDM tương thích với hầu hết các trình duyệt web phổ biến như Chrome, Firefox, Edge và tự động bắt link tải cực kỳ tiện lợi.</p>
-            </div>
-            <a href="#" target="_self" class="btn-more">👁 Xem thêm</a>
-        </div>
+    <article class="software-card">
+      <a class="software-thumb" href="https://lehait.net/easy-driver-7/" target="_blank" rel="noopener"><img src="https://lehait.net/wp-content/uploads/2020/06/Easydrv7_2022.png" alt="Giao diện Easy Driver 7" loading="lazy"></a>
+      <div class="software-info">
+        <h2 class="software-title">Easy Driver 7.23.1221.1 – Bộ cài Driver Offline</h2>
+        <p class="software-desc">Bộ cài driver offline do Skyfree phát triển từ ITSK, hỗ trợ tự động tìm kiếm và cài đặt driver cho nhiều phần cứng máy tính. Có thể cài đặt từ bộ dữ liệu driver mà không cần kết nối Internet.</p>
+        <div class="software-meta"><span class="software-author">Tác giả: Lê Hà</span><span>22/06/2020</span></div>
+      </div>
+      <a class="software-link" href="https://lehait.net/easy-driver-7/" target="_blank" rel="noopener">↗ Xem bài viết</a>
+    </article>
 
-    </div>
+    <article class="software-card">
+      <a class="software-thumb" href="https://lehait.net/evkey-phan-mem-go-tieng-viet-thay-the-unikey/" target="_blank" rel="noopener"><img src="https://lehait.net/wp-content/uploads/2019/12/EVKey.png" alt="Giao diện EVKey" loading="lazy"></a>
+      <div class="software-info">
+        <h2 class="software-title">EVkey – Phần mềm gõ tiếng Việt thay thế Unikey</h2>
+        <p class="software-desc">Bộ gõ tiếng Việt có các tính năng đặt dấu tự do, kiểm tra chính tả, gõ tắt, khôi phục phím và hỗ trợ giao diện tiếng Việt. Bài viết giới thiệu các tính năng chính và liên kết tải.</p>
+        <div class="software-meta"><span class="software-author">Tác giả: Lê Hà</span><span>21/12/2019</span></div>
+      </div>
+      <a class="software-link" href="https://lehait.net/evkey-phan-mem-go-tieng-viet-thay-the-unikey/" target="_blank" rel="noopener">↗ Xem bài viết</a>
+    </article>
 
+    <article class="software-card">
+      <a class="software-thumb" href="https://lehait.net/download-microsoft-visual-c-moi-nhat/" target="_blank" rel="noopener"><img src="https://lehait.net/wp-content/uploads/2019/07/VisualC.png" alt="Bộ cài Microsoft Visual C++ Redistributable" loading="lazy"></a>
+      <div class="software-info">
+        <h2 class="software-title">Microsoft Visual C++ Redistributable – Bộ thư viện chạy ứng dụng</h2>
+        <p class="software-desc">Tổng hợp các gói Microsoft Visual C++ Redistributable từ những phiên bản cũ đến 2015–2022, gồm cả x86 và x64, giúp bổ sung thư viện runtime cần thiết cho nhiều chương trình Windows.</p>
+        <div class="software-meta"><span class="software-author">Tác giả: Lê Hà</span><span>14/07/2019</span></div>
+      </div>
+      <a class="software-link" href="https://lehait.net/download-microsoft-visual-c-moi-nhat/" target="_blank" rel="noopener">↗ Xem bài viết</a>
+    </article>
+  </section>
+
+  <p class="software-note">Nội dung giới thiệu và hình ảnh minh họa được dẫn từ Lehait.net, tác giả Lê Hà. Các liên kết trong danh mục mở bài viết gốc; phiên bản phần mềm và đường dẫn tải có thể được tác giả cập nhật tại trang nguồn.</p>
 </body>
 </html>
