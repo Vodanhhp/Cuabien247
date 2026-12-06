@@ -132,6 +132,26 @@
       .cb-footer { padding:16px 12px; }
     }
     @media(prefers-reduced-motion:reduce) { .cb-sidebar,.cb-sidebar-overlay { transition:none!important; } }
+    /* BAOTRI Mini green navigation and full-width reading area */
+    .cb-sidebar { background:#198754; border-right:1px solid #146c43; box-shadow:3px 0 18px #123d2825; }
+    .cb-side-brand { border-bottom:1px solid #ffffff30; }
+    .cb-side-brand .cb-brand-mark { background:#fff; color:#198754; box-shadow:none; }
+    .cb-side-brand .cb-brand-name { color:#fff; }
+    .cb-side-brand .cb-brand-tag { color:#d7f0df; }
+    .cb-side-caption { color:#c5e6d0; }
+    .cb-side-nav a { color:#f4fff7!important; }
+    .cb-side-nav a span:first-child { color:#d4efdd; }
+    .cb-side-nav a:hover,.cb-side-nav a[aria-current="page"] { color:#145c38!important; background:#fff; }
+    .cb-side-nav a:hover span:first-child,.cb-side-nav a[aria-current="page"] span:first-child { color:#198754; }
+    .cb-side-nav a[aria-current="page"] { box-shadow:inset 3px 0 #b5e3c4; }
+    .cb-side-bottom { border-top:1px solid #ffffff30; color:#d7f0df; }
+    .cb-layout { width:100%; max-width:none; grid-template-columns:minmax(0,1fr); padding:0 30px; margin:24px auto 30px; }
+    .cb-main { width:100%; min-width:0; padding:26px 30px; }
+    .cb-aside { display:none!important; }
+    @media(max-width:760px) {
+      .cb-layout { width:100%; padding:0 10px; margin:12px auto 20px; }
+      .cb-main { padding:15px; }
+    }
   `;
 
   document.head.append(style);
@@ -184,23 +204,7 @@
         </div>
         <span>Không gian tri thức và công nghệ</span>
       </header>
-      <div class="cb-layout"><main class="cb-main"><div id="cb-page-content"></div></main>
-        <aside class="cb-aside">
-          <section class="cb-widget"><h2>Truy cập nhanh</h2><div class="cb-quicklinks">
-            <a href="${url("Marking%20smd.html")}">⌕ Tra cứu mã linh kiện SMD</a>
-            <a href="https://www.alldatasheet.com/" target="_blank" rel="noopener noreferrer">▤ Tra cứu Datasheet</a>
-            <a href="${url("Tai_Lieu/Dien_Tu/Schematic/Mainboard.htm")}">⌁ Sơ đồ mạch điện tử</a>
-            <a href="${url("Tai_Lieu/Dien_Tu/Vi_Dieu_Khien/VDK_Arduino.htm")}">⌘ Vi điều khiển & Arduino</a>
-          </div></section>
-          <section class="cb-widget"><h2>Danh mục nội dung</h2><div class="cb-quicklinks">
-            <a href="${url("Tai_Lieu/Dien_Tu/Dien_Tu_Vi_Mach.htm")}">Điện tử – Vi mạch số</a>
-            <a href="${url("Tai_Lieu/May_Tinh/TinHoc_Internet_IoT.htm")}">Tin học – Internet – IoT</a>
-            <a href="${url("Tai_Lieu/Lap_Trinh/Ngon_Ngu_Lap_Trinh.htm")}">Lập trình</a>
-            <a href="${url("Tai_Lieu/Thiet_Ke_Web/Thiet_Ke_Web.htm")}">Thiết kế website</a>
-          </div></section>
-          <section class="cb-widget"><h2>Về CuaBien247</h2><p>Không gian chia sẻ tài liệu, kiến thức kỹ thuật và công cụ hữu ích dành cho cộng đồng yêu công nghệ.</p></section>
-        </aside>
-      </div>
+      <div class="cb-layout"><main class="cb-main"><div id="cb-page-content"></div></main></div>
       <footer class="cb-footer"><p><strong>CuaBien247</strong> · Chia sẻ kiến thức và kết nối cộng đồng</p><p>Nội dung được sắp xếp và cập nhật liên tục.</p></footer>
     </div>
   `;
