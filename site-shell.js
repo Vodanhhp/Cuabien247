@@ -144,12 +144,8 @@
       ["◎","Thiết kế website","Tai_Lieu/Thiet_Ke_Web/Thiet_Ke_Web.htm"]
     ]},
     {label:"KHO TẢI XUỐNG",icon:"⇩",items:[
-      ["▤","Windows","Download_Windows.htm"],
       ["⚙","Driver","Download_Drivers.htm"],
-      ["⇩","Phần mềm","Download_Phanmem.htm"],
-      ["◈","Antivirus & Bảo mật","Download_AntiVirus.htm"],
-      ["▧","Tài liệu phần cứng","Download_Hardwares.htm"],
-      ["▣","Android","Download_Android.htm"]
+      ["⇩","Phần mềm","Download_Phanmem.htm"]
     ]},
     {label:"CÔNG CỤ & KẾT NỐI",icon:"⌘",items:[
       ["⌕","Tra cứu mã SMD","Marking%20smd.html"],
