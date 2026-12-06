@@ -6,7 +6,7 @@
   const root = new URL(".", script.src);
   const url = (path = "") => new URL(path, root).href;
   const esc = (value) => String(value).replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
-  const title = document.title.replace(/\\s*[|–-]\\s*CuaBien247.*$/i, "").trim() || "Không gian tri thức và công nghệ";
+  const title = document.title.replace(/\s*[|–-]\s*CuaBien247.*$/i, "").trim() || "Không gian tri thức và công nghệ";
   const path = decodeURI(location.pathname).toLowerCase();
 
   const style = document.createElement("style");
