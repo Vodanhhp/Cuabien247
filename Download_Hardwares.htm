@@ -266,5 +266,8 @@
 
     </div>
 
+
+<style>.cb-clickable-card{cursor:pointer;transition:transform .18s ease,box-shadow .18s ease,border-color .18s ease}.cb-clickable-card:hover{transform:translateY(-2px);box-shadow:0 5px 16px rgba(15,23,42,.10);border-color:#16834a}.cb-clickable-card:focus-visible{outline:3px solid rgba(22,131,74,.35);outline-offset:3px}</style>
+<script>(function(){function setup(){document.querySelectorAll('.doc-card,.book-card,.driver-card,.tool-card').forEach(function(card){if(card.dataset.directLinkReady==='1')return;var a=card.querySelector('a.btn-download');if(!a)return;var href=a.getAttribute('href')||'',target=a.getAttribute('target')||'_blank';a.remove();card.dataset.directLinkReady='1';if(!href||href==='#')return;card.dataset.directHref=href;card.dataset.directTarget=target;card.classList.add('cb-clickable-card');card.setAttribute('role','link');card.setAttribute('tabindex','0');var t=card.querySelector('.doc-title,.book-title,.driver-title,.tool-title');if(t)card.setAttribute('aria-label',t.textContent.trim())})}function go(c){var h=c&&c.dataset.directHref;if(!h)return;if(c.dataset.directTarget==='_self')location.href=h;else window.open(h,'_blank','noopener,noreferrer')}document.addEventListener('click',function(e){var c=e.target.closest('.cb-clickable-card');if(!c||e.target.closest('a,button,input,select,textarea'))return;go(c)});document.addEventListener('keydown',function(e){if(e.key!=='Enter'&&e.key!==' ')return;var c=e.target.closest('.cb-clickable-card');if(c){e.preventDefault();go(c)}});setup()})();</script>
 </body>
 </html>
