@@ -166,7 +166,30 @@
                 justify-content: center;
             }
         }
-    </style>
+    
+/* CuaBien247 catalog style — aligned with Tips and Software */
+.catalog-search{width:100%;max-width:440px;margin:14px 0 8px}
+.catalog-search input{width:100%;padding:11px 13px;border:1px solid #e2e8f0;border-radius:9px;font-size:14px;outline:none;box-sizing:border-box}
+.catalog-search input:focus{border-color:#167548;box-shadow:0 0 0 3px #1675481a}
+.catalog-count{margin:7px 0 14px;color:#64748b;font-size:12.5px}
+.doc-list{display:grid!important;grid-template-columns:repeat(auto-fill,minmax(270px,1fr));gap:13px!important;align-items:stretch}
+.doc-card{display:flex!important;flex-direction:column!important;justify-content:flex-start;gap:12px;padding:16px!important;min-height:170px;background:#f8fafc!important;border:1px solid #e2e8f0!important;border-radius:11px!important;box-shadow:none!important;transition:transform .16s ease,box-shadow .16s ease,border-color .16s ease!important}
+.doc-card.catalog-clickable{cursor:pointer}
+.doc-card.catalog-clickable:hover{transform:translateY(-2px);background:#fff!important;border-color:#167548!important;box-shadow:0 5px 16px #0f172a12!important}
+.doc-card.catalog-clickable:focus-visible{outline:3px solid #16754855;outline-offset:2px}
+.doc-card .doc-left{display:flex;align-items:flex-start;gap:12px;min-width:0}
+.doc-card .doc-info{min-width:0;flex:1}
+.doc-card .doc-title{font-size:15px!important;line-height:1.4!important;color:#1e293b!important;margin:0 0 8px!important}
+.doc-card .doc-desc{font-size:13px!important;line-height:1.55;color:#526173!important}
+.doc-card .doc-meta{display:flex;flex-wrap:wrap;gap:7px 10px;margin-top:8px;color:#64748b!important;font-size:11.5px!important}
+.doc-card .btn-download{display:none!important}
+.doc-card .doc-thumb{width:100%;height:105px;max-width:none;overflow:hidden;border-radius:8px}
+.doc-card .doc-thumb img{width:100%;height:100%;object-fit:contain}
+.doc-card .folder-badge,.doc-card .file-badge{flex:0 0 auto}
+.doc-card.catalog-no-link{cursor:default}
+@media(max-width:600px){.doc-list{grid-template-columns:1fr}.doc-card{min-height:unset}}
+
+</style>
     <script charset="utf-8" defer src="../../site-shell.js"></script>
 </head>
 <body>
@@ -243,5 +266,62 @@
 
 <style>.cb-clickable-card{cursor:pointer;transition:transform .18s ease,box-shadow .18s ease,border-color .18s ease}.cb-clickable-card:hover{transform:translateY(-2px);box-shadow:0 5px 16px rgba(15,23,42,.10);border-color:#16834a}.cb-clickable-card:focus-visible{outline:3px solid rgba(22,131,74,.35);outline-offset:3px}</style>
 <script>(function(){function setup(){document.querySelectorAll('.doc-card,.book-card,.driver-card,.tool-card').forEach(function(card){if(card.dataset.directLinkReady==='1')return;var a=card.querySelector('a.btn-download');if(!a)return;var href=a.getAttribute('href')||'',target=a.getAttribute('target')||'_blank';a.remove();card.dataset.directLinkReady='1';if(!href||href==='#')return;card.dataset.directHref=href;card.dataset.directTarget=target;card.classList.add('cb-clickable-card');card.setAttribute('role','link');card.setAttribute('tabindex','0');var t=card.querySelector('.doc-title,.book-title,.driver-title,.tool-title');if(t)card.setAttribute('aria-label',t.textContent.trim())})}function go(c){var h=c&&c.dataset.directHref;if(!h)return;if(c.dataset.directTarget==='_self')location.href=h;else window.open(h,'_blank','noopener,noreferrer')}document.addEventListener('click',function(e){var c=e.target.closest('.cb-clickable-card');if(!c||e.target.closest('a,button,input,select,textarea'))return;go(c)});document.addEventListener('keydown',function(e){if(e.key!=='Enter'&&e.key!==' ')return;var c=e.target.closest('.cb-clickable-card');if(c){e.preventDefault();go(c)}});setup()})();</script>
+
+<script>
+(function(){
+  var list=document.querySelector('.doc-list');
+  if(!list)return;
+  var cards=Array.prototype.slice.call(list.querySelectorAll('.doc-card'));
+  if(!cards.length)return;
+  var header=document.querySelector('.page-header');
+  var search=document.createElement('div');
+  search.className='catalog-search';
+  search.innerHTML='<input type="search" aria-label="Tìm trong danh mục" placeholder="Tìm theo tên tài liệu, nội dung hoặc chủ đề...">';
+  var count=document.createElement('p');
+  count.className='catalog-count';count.setAttribute('aria-live','polite');
+  if(header&&header.parentNode){header.insertAdjacentElement('afterend',search);search.insertAdjacentElement('afterend',count);}
+  else{list.parentNode.insertBefore(search,list);list.parentNode.insertBefore(count,list);}
+  cards.forEach(function(card){
+    var link=card.querySelector('a.btn-download');
+    if(link){
+      var href=link.getAttribute('href');
+      var target=link.getAttribute('target')||'_blank';
+      link.remove();
+      if(href&&href!=='#'&&!/^javascript:/i.test(href)){
+        card.classList.add('catalog-clickable');card.setAttribute('role','link');card.setAttribute('tabindex','0');
+        card.dataset.catalogHref=href;card.dataset.catalogTarget=target;
+        card.setAttribute('aria-label','Mở: '+((card.querySelector('.doc-title')||{}).textContent||'tài liệu').trim());
+      }else card.classList.add('catalog-no-link');
+    }else if(card.querySelector('a[href]:not([href="#"])')){
+      card.classList.add('catalog-clickable');
+      card.setAttribute('role','link');card.setAttribute('tabindex','0');
+      card.setAttribute('aria-label','Mở: '+((card.querySelector('.doc-title')||{}).textContent||'mục tài liệu').trim());
+    }else card.classList.add('catalog-no-link');
+  });
+  function openCard(card){
+    if(!card||!card.classList.contains('catalog-clickable'))return;
+    var href=card.dataset.catalogHref;
+    if(href){if(card.dataset.catalogTarget==='_self')location.href=href;else window.open(href,'_blank','noopener');return;}
+    var a=card.querySelector('a[href]:not([href="#"])');
+    if(a){if((a.getAttribute('target')||'_self')==='_blank')window.open(a.href,'_blank','noopener');else location.href=a.href;}
+  }
+  list.addEventListener('click',function(e){
+    var card=e.target.closest('.doc-card.catalog-clickable');
+    if(!card||e.target.closest('a,button,input,select,textarea'))return;
+    openCard(card);
+  });
+  list.addEventListener('keydown',function(e){
+    var card=e.target.closest('.doc-card.catalog-clickable');
+    if(card&&(e.key==='Enter'||e.key===' ')){e.preventDefault();openCard(card);}
+  });
+  var input=search.querySelector('input');
+  function filter(){
+    var q=input.value.trim().toLocaleLowerCase('vi'),visible=0;
+    cards.forEach(function(card){var match=card.textContent.toLocaleLowerCase('vi').includes(q);card.hidden=!match;if(match)visible++;});
+    count.textContent='Hiển thị '+visible+'/'+cards.length+' mục';
+  }
+  input.addEventListener('input',filter);filter();
+})();
+</script>
 </body>
 </html>
