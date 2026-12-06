@@ -28,8 +28,8 @@
     body{margin:0!important;padding:0!important;background:var(--cb-bg)!important;color:var(--cb-text)!important;font-family:'Be Vietnam Pro',Arial,sans-serif!important;font-size:13px;line-height:1.65}
     body>*:not(#cuabien-app){display:none!important}
     #cuabien-app{min-height:100vh;display:flex;background:var(--cb-bg);color:var(--cb-text)}
-    .cb-sidebar{position:fixed;inset:0 auto 0 0;z-index:30;width:245px;background:var(--cb-sidebar);color:#dce9e6;display:flex;flex-direction:column;padding:22px 14px 15px;overflow-y:auto}
-    .cb-brand{display:flex;align-items:center;gap:11px;padding:0 9px 28px;text-decoration:none!important}
+    .cb-sidebar{position:fixed;inset:0 auto 0 0;z-index:30;width:245px;background:var(--cb-sidebar);color:#dce9e6;display:flex;flex-direction:column;padding:24px 15px;overflow-y:auto}
+    .cb-brand{display:flex;align-items:center;gap:11px;padding:0 9px 35px;text-decoration:none!important}
     .cb-brand-icon{width:40px;height:40px;flex:0 0 40px;border-radius:12px;background:#1e7567;display:grid;place-items:center;color:#fff;font-size:15px;font-weight:800;letter-spacing:-1px}
     .cb-brand-copy b{display:block;letter-spacing:1.8px;font-size:16px;color:#fff;line-height:1.3}
     .cb-brand-copy small{display:block;font-size:8px;letter-spacing:1px;color:#91b5ac;margin-top:3px}
@@ -41,7 +41,7 @@
     .cb-nav-chevron{font-size:13px;transition:transform .15s;color:#8eaaa2}
     .cb-nav-group[open]>.cb-nav-group-title .cb-nav-chevron{transform:rotate(180deg);color:#79d6bb}
     .cb-nav{display:grid;gap:2px;padding:3px 0 2px 7px}
-    .cb-nav a{border:0;background:transparent;color:#b9cfca!important;padding:10px 12px;border-radius:9px;display:flex;align-items:center;gap:11px;text-align:left;text-decoration:none!important;margin:1px 0;font-size:12px;font-weight:500;min-height:39px;transition:background .15s,color .15s}
+    .cb-nav a{border:0;background:transparent;color:#b9cfca!important;padding:12px 13px;border-radius:9px;display:flex;align-items:center;gap:12px;text-align:left;text-decoration:none!important;margin:2px 0;font-size:13px;font-weight:500;min-height:39px;transition:background .15s,color .15s}
     .cb-nav a:hover,.cb-nav a:focus-visible,.cb-nav a[aria-current=page]{background:var(--cb-sidebar-soft);color:#fff!important}
     .cb-nav a[aria-current=page]{box-shadow:inset 3px 0 #56c4a8;font-weight:700}
     .cb-nav-icon{width:18px;flex:0 0 18px;text-align:center;font-size:15px;color:#91b5ac}
@@ -55,14 +55,14 @@
     .cb-nav-child{margin-left:14px!important;padding-left:11px!important;border-left:1px solid #31564f!important;border-radius:0 8px 8px 0!important;font-size:11px!important;min-height:34px!important}
     .cb-sidebar-bottom{margin-top:auto;padding:14px 8px 0;color:#85a59d;font-size:9px;line-height:1.55;border-top:1px solid #31564f}
     .cb-workspace{margin-left:245px;width:calc(100% - 245px);min-width:0;min-height:100vh;display:flex;flex-direction:column}
-    .cb-topbar{height:78px;min-height:78px;background:var(--cb-panel);border-bottom:1px solid var(--cb-border);padding:14px 32px;display:flex;align-items:center;justify-content:space-between;gap:15px;position:sticky;top:0;z-index:15}
+    .cb-topbar{height:94px;min-height:94px;background:var(--cb-panel);border-bottom:1px solid var(--cb-border);padding:17px 34px;display:flex;align-items:center;justify-content:space-between;gap:15px;position:sticky;top:0;z-index:15}
     .cb-page-heading-wrap{min-width:0}
     .cb-eyebrow{display:block;color:var(--cb-muted);font-size:9px;letter-spacing:1.2px;font-weight:700;margin-bottom:3px}
-    .cb-topbar h1{font-size:19px;line-height:1.3;margin:0;font-weight:700;color:var(--cb-text);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+    .cb-topbar h1{font-size:22px;line-height:1.3;margin:0;font-weight:700;color:var(--cb-text);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
     .cb-topbar-note{font-size:10px;color:var(--cb-muted);white-space:nowrap}
     .cb-mobile-toggle{display:none;border:1px solid var(--cb-border);background:var(--cb-panel);color:var(--cb-primary);border-radius:9px;width:37px;height:37px;align-items:center;justify-content:center;font-size:18px}
-    .cb-content-area{width:100%;max-width:1600px;margin:0 auto;padding:27px 32px;flex:1;min-width:0}
-    .cb-content-card{background:var(--cb-panel);border:1px solid var(--cb-border);border-radius:var(--cb-radius);padding:22px;box-shadow:var(--cb-shadow);min-width:0;min-height:calc(100vh - 170px)}
+    .cb-content-area{width:100%;max-width:1600px;margin:0 auto;padding:27px 34px;flex:1;min-width:0}
+    .cb-content-card{background:var(--cb-panel);border:1px solid var(--cb-border);border-radius:var(--cb-radius);padding:20px;box-shadow:var(--cb-shadow);min-width:0;min-height:calc(100vh - 170px)}
     #cb-page-content{min-width:0;width:100%;color:var(--cb-text);font-family:'Be Vietnam Pro',Arial,sans-serif;font-size:13px;line-height:1.65}
     #cb-page-content h1,#cb-page-content h2,#cb-page-content h3,#cb-page-content h4{font-family:'Be Vietnam Pro',Arial,sans-serif!important;color:var(--cb-text);line-height:1.4}
     #cb-page-content h1{font-size:20px;margin:0 0 16px}
@@ -137,7 +137,7 @@
     {label:"TỔNG QUAN",icon:"⌂",items:[["⌂","Trang chủ","index.html"]]},
     {label:"TÀI LIỆU KỸ THUẬT",icon:"▤",items:[
       ["ϟ","Điện tử – Vi mạch","Tai_Lieu/Dien_Tu/Dien_Tu_Vi_Mach.htm"],
-      ["⌘","Vi điều khiển","Tai_Lieu/Dien_Tu/Vi_Dieu_Khien/VDK_Arduino.htm"],
+      ["⌘","Vi điều khiển","Tai_Lieu/Dien_Tu/Vi_Dieu_Khien/Vi_Dieu_Khien.html"],
       ["▦","Máy tính & Phần cứng","Tai_Lieu/May_Tinh/PC_Thiet_Bi_Ngoai_Vi.htm"],
       ["⌁","Tin học – Internet – IoT","Tai_Lieu/May_Tinh/TinHoc_Internet_IoT.htm"],
       ["⌨","Lập trình","Tai_Lieu/Lap_Trinh/Ngon_Ngu_Lap_Trinh.htm"],
