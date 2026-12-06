@@ -1,81 +1,68 @@
 <!DOCTYPE html>
 <html lang="vi">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>CuaBien247 - Chia sẻ Kiến Thức Điện Tử & Tin Học</title>
-    <link rel="shortcut icon" href="favicon.ico">
-    <meta property="og:image" content="https://www.cuabien247.com/My_Info/cuabien247.jpg">
-    <meta property="og:title" content="Chia sẻ Kiến Thức Online">
-    <meta property="og:description" content="Nơi giao lưu, trao đổi, chia sẻ Kiến Thức, tài liệu, giáo trình, sơ đồ Điện Tử, Tin Học">
-    <style>
-        .home-content {
-            color: #1e293b;
-            font: 14.5px/1.6 -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
-        }
-        .home-post-list { display: grid; gap: 16px; }
-        .home-post-card {
-            display: flex;
-            align-items: center;
-            gap: 20px;
-            padding: 16px;
-            border: 1px solid #e2e8f0;
-            border-radius: 10px;
-            background: #f8fafc;
-        }
-        .home-post-image { flex: 0 0 200px; height: 140px; object-fit: cover; border-radius: 8px; }
-        .home-post-card h1, .home-post-card h2 {
-            margin: 0 0 8px;
-            color: #2563eb;
-            font-size: 16px;
-            line-height: 1.4;
-        }
-        .home-post-card p { margin: 0 0 10px; color: #64748b; }
-        .home-post-card a { color: #2563eb; }
-        .home-post-card .home-more {
-            display: inline-block;
-            padding: 7px 14px;
-            border-radius: 999px;
-            background: #2563eb;
-            color: #fff;
-            font-weight: 600;
-            text-decoration: none;
-        }
-        @media (max-width: 640px) {
-            .home-post-card { align-items: stretch; flex-direction: column; gap: 12px; }
-            .home-post-image { flex: none; width: 100%; height: 180px; }
-        }
-    </style>
-    <script charset="utf-8" defer src="site-shell.js"></script>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#176b43">
+  <meta name="description" content="CuaBien247 – Không gian chia sẻ kiến thức điện tử, tin học, lập trình, tài liệu kỹ thuật và công cụ hữu ích.">
+  <meta property="og:image" content="https://www.cuabien247.com/My_Info/cuabien247.jpg">
+  <meta property="og:title" content="CuaBien247 – Hệ sinh thái tri thức và công nghệ">
+  <meta property="og:description" content="Chia sẻ kiến thức, tài liệu kỹ thuật, công cụ và kết nối cộng đồng.">
+  <title>CuaBien247 – Hệ sinh thái tri thức và công nghệ</title>
+  <link rel="icon" href="favicon.ico">
+  <style>
+    .home-hero { padding:26px; border-radius:12px; background:linear-gradient(120deg,#176b43,#23945b); color:#fff; margin-bottom:22px; }
+    .home-hero .eyebrow { display:inline-flex; padding:4px 10px; border:1px solid #ffffff55; border-radius:99px; color:#e6ffed; font-size:11px; font-weight:700; letter-spacing:.6px; }
+    .home-hero h1 { margin:13px 0 8px; font-size:clamp(23px,3vw,32px); line-height:1.25; color:#fff; }
+    .home-hero p { max-width:720px; margin:0; color:#e4f5e9; font-size:14px; }
+    .home-section-title { display:flex; align-items:center; gap:10px; margin:24px 0 13px; color:#205d3d; font-size:17px; }
+    .home-section-title:after { content:""; height:1px; background:#dce7df; flex:1; }
+    .home-category-grid { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:12px; }
+    .home-category { display:flex; align-items:flex-start; gap:13px; min-height:112px; padding:16px; border:1px solid #dce7df; border-radius:10px; background:#fff; color:#24332b; text-decoration:none; transition:.18s ease; }
+    .home-category:hover { border-color:#8fc9a4; background:#f8fcf9; transform:translateY(-2px); box-shadow:0 5px 14px #176b4312; }
+    .home-category-icon { flex:0 0 40px; width:40px; height:40px; display:grid; place-items:center; border-radius:10px; background:#eaf6ef; color:#176b43; font-size:20px; }
+    .home-category strong { display:block; margin:1px 0 5px; color:#205d3d; font-size:14px; }
+    .home-category small { display:block; color:#68776e; font-size:12px; line-height:1.5; }
+    .home-feature-list { display:grid; gap:10px; }
+    .home-feature { display:flex; align-items:center; justify-content:space-between; gap:12px; padding:12px 14px; border:1px solid #dce7df; border-radius:9px; background:#f9fbf9; text-decoration:none; color:#315b42; }
+    .home-feature:hover { border-color:#8fc9a4; background:#eaf6ef; }
+    .home-feature span { color:#68776e; font-size:12px; }
+    @media(max-width:620px) { .home-hero{padding:20px}.home-category-grid{grid-template-columns:1fr}.home-category{min-height:0} }
+  </style>
+  <script defer src="site-shell.js"></script>
 </head>
 <body>
-    <main class="home-content">
-        <section class="home-post-list" aria-label="Bài viết nổi bật">
-            <article class="home-post-card">
-                <img class="home-post-image" src="Data/Hinh_Anh/download-idm-2018.jpg" alt="Internet Download Manager">
-                <div>
-                    <h1>Internet Download Manager (IDM) - Tải file tốc độ cao</h1>
-                    <p>IDM hỗ trợ tải nhiều định dạng tệp và tích hợp với các trình duyệt phổ biến.</p>
-                    <a class="home-more" href="Download/Softwares/Internet_Download_Manager.htm">Xem bài viết</a>
-                </div>
-            </article>
-            <article class="home-post-card">
-                <img class="home-post-image" src="Data/Hinh_Anh/aee5027dc417accb1130a99c16e150ad.jpeg" alt="Wandriver 7 EasyDrv">
-                <div>
-                    <h2>Wandriver 7 (EasyDrv7) - Bộ driver cho Windows</h2>
-                    <p>Giới thiệu bộ cài driver ngoại tuyến và hướng dẫn sử dụng.</p>
-                    <a class="home-more" href="Download/Drivers/EazyDrv7_full.htm">Xem bài viết</a>
-                </div>
-            </article>
-            <article class="home-post-card">
-                <img class="home-post-image" src="Data/Hinh_Anh/c58ac4b50cfcd69523db6c8364df24ea.jpeg" alt="Windows 10 phiên bản 1809">
-                <div>
-                    <h2>Download ISO Windows 10 Version 1809</h2>
-                    <p>Thông tin về bộ cài Windows 10 Version 1809 và các lựa chọn tải xuống.</p>
-                    <a class="home-more" href="Download/Windows/Windows10_1809.htm">Xem bài viết</a>
-                </div>
-            </article>
-        </section>
-    </main>
+  <main>
+    <section class="home-hero">
+      <span class="eyebrow">CHÀO MỪNG ĐẾN VỚI CUABIEN247</span>
+      <h1>Tri thức kết nối – Công nghệ phát triển</h1>
+      <p>Không gian chia sẻ kiến thức điện tử, tin học, lập trình và tài liệu kỹ thuật. Cùng học hỏi, tra cứu và phát triển kỹ năng từ những kiến thức thực tế.</p>
+    </section>
+
+    <h2 class="home-section-title">Khám phá hệ sinh thái</h2>
+    <section class="home-category-grid" aria-label="Các chuyên mục chính">
+      <a class="home-category" href="Tai_Lieu/Dien_Tu/Dien_Tu_Vi_Mach.htm"><span class="home-category-icon">ϟ</span><span><strong>Điện tử & Vi mạch</strong><small>Linh kiện, mạch điện, sơ đồ nguyên lý và tài liệu sửa chữa</small></span></a>
+      <a class="home-category" href="Tai_Lieu/Dien_Tu/Vi_Dieu_Khien/VDK_Arduino.htm"><span class="home-category-icon">⌘</span><span><strong>Vi điều khiển & Arduino</strong><small>8051, PIC, Arduino và kiến thức điều khiển</small></span></a>
+      <a class="home-category" href="Tai_Lieu/May_Tinh/PC_Thiet_Bi_Ngoai_Vi.htm"><span class="home-category-icon">▣</span><span><strong>Máy tính & Phần cứng</strong><small>PC, thiết bị ngoại vi, phần cứng và xử lý sự cố</small></span></a>
+      <a class="home-category" href="Tai_Lieu/May_Tinh/TinHoc_Internet_IoT.htm"><span class="home-category-icon">⌁</span><span><strong>Tin học, Internet & IoT</strong><small>Mạng máy tính, Internet và công nghệ kết nối</small></span></a>
+      <a class="home-category" href="Tai_Lieu/Lap_Trinh/Ngon_Ngu_Lap_Trinh.htm"><span class="home-category-icon">⌨</span><span><strong>Lập trình</strong><small>Ngôn ngữ, tư duy lập trình và tài liệu học tập</small></span></a>
+      <a class="home-category" href="Tai_Lieu/Thiet_Ke_Web/Thiet_Ke_Web.htm"><span class="home-category-icon">◎</span><span><strong>Thiết kế website</strong><small>HTML, CSS, công nghệ web và xây dựng ứng dụng</small></span></a>
+    </section>
+
+    <h2 class="home-section-title">Kho tiện ích & tải xuống</h2>
+    <section class="home-category-grid">
+      <a class="home-category" href="Download_Windows.htm"><span class="home-category-icon">▤</span><span><strong>Hệ điều hành Windows</strong><small>Bộ cài và tài liệu hệ điều hành</small></span></a>
+      <a class="home-category" href="Download_Drivers.htm"><span class="home-category-icon">⚙</span><span><strong>Driver phần cứng</strong><small>Công cụ và bộ driver cho máy tính</small></span></a>
+      <a class="home-category" href="Download_Phanmem.htm"><span class="home-category-icon">▦</span><span><strong>Phần mềm tiện ích</strong><small>Các ứng dụng phục vụ công việc và học tập</small></span></a>
+      <a class="home-category" href="Download_Hardwares.htm"><span class="home-category-icon">▧</span><span><strong>Tài liệu phần cứng</strong><small>Tài liệu, hướng dẫn và thông tin thiết bị</small></span></a>
+    </section>
+
+    <h2 class="home-section-title">Truy cập nhanh</h2>
+    <div class="home-feature-list">
+      <a class="home-feature" href="Marking%20smd.html"><strong>Tra cứu mã linh kiện SMD</strong><span>Mở công cụ →</span></a>
+      <a class="home-feature" href="Tai_Lieu/Dien_Tu/Schematic/Mainboard.htm"><strong>Thư viện sơ đồ Mainboard</strong><span>Xem tài liệu →</span></a>
+      <a class="home-feature" href="LienHe.htm"><strong>Đóng góp tài liệu hoặc liên hệ</strong><span>Kết nối →</span></a>
+    </div>
+  </main>
 </body>
 </html>
