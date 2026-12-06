@@ -332,7 +332,7 @@
       }
       const firstHeading = page.querySelector("h1,.page-title,.featured-title");
       if (firstHeading) firstHeading.classList.add("cb-page-heading");
-      window.scrollTo({ top: 0, behavior: "instant" });
+      window.scrollTo({ top: 0, behavior: "auto" });
     } catch (error) {
       page.innerHTML = previousContent;
       console.error("CuaBien247 SPA navigation error:", error);
@@ -345,7 +345,6 @@
     }
   };
 
-  history.replaceState({ cuabienPage: location.href }, "", location.href);
   document.addEventListener("click", event => {
     if (event.defaultPrevented || event.button !== 0 || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
     const anchor = event.target.closest && event.target.closest("a[href]");
@@ -365,6 +364,7 @@
   });
 
   const initialRoute = location.hash.startsWith("#/") ? new URL(location.hash.slice(2), root) : null;
+  history.replaceState({ cuabienPage: (initialRoute || currentPageUrl).href }, "", location.href);
   if (initialRoute && initialRoute.href !== currentPageUrl.href) loadPage(initialRoute, { push: false });
   else {
     const heading=page.querySelector("h1,.page-title,.featured-title");
