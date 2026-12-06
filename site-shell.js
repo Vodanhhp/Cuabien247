@@ -33,7 +33,20 @@
     .cb-brand-icon{width:40px;height:40px;flex:0 0 40px;border-radius:12px;background:#1e7567;display:grid;place-items:center;color:#fff;font-size:15px;font-weight:800;letter-spacing:-1px}
     .cb-brand-copy b{display:block;letter-spacing:1.8px;font-size:16px;color:#fff;line-height:1.3}
     .cb-brand-copy small{display:block;font-size:8px;letter-spacing:1px;color:#91b5ac;margin-top:3px}
-    .cb-nav{display:grid;gap:2px;margin-bottom:10px}
+    .cb-nav-group{margin:5px 0 8px;border-radius:9px}
+    .cb-nav-group-title{list-style:none;display:flex;align-items:center;justify-content:space-between;gap:8px;padding:10px 11px;border-radius:9px;color:#91aaa3;font-size:10px;letter-spacing:1.05px;font-weight:700;cursor:pointer;user-select:none}
+    .cb-nav-group-title::-webkit-details-marker{display:none}
+    .cb-nav-group-title::marker{content:""}
+    .cb-nav-group-title:hover,.cb-nav-group[open]>.cb-nav-group-title{background:#1a403a;color:#fff}
+    .cb-nav-chevron{font-size:13px;transition:transform .15s;color:#8eaaa2}
+    .cb-nav-group[open]>.cb-nav-group-title .cb-nav-chevron{transform:rotate(180deg);color:#79d6bb}
+    .cb-nav{display:grid;gap:2px;padding:3px 0 2px 7px}
+    .cb-nav a{border:0;background:transparent;color:#b9cfca!important;padding:10px 12px;border-radius:9px;display:flex;align-items:center;gap:11px;text-align:left;text-decoration:none!important;margin:1px 0;font-size:12px;font-weight:500;min-height:39px;transition:background .15s,color .15s}
+    .cb-nav a:hover,.cb-nav a:focus-visible,.cb-nav a[aria-current=page]{background:var(--cb-sidebar-soft);color:#fff!important}
+    .cb-nav a[aria-current=page]{box-shadow:inset 3px 0 #56c4a8;font-weight:700}
+    .cb-nav-icon{width:18px;flex:0 0 18px;text-align:center;font-size:15px;color:#91b5ac}
+    .cb-nav a[aria-current=page] .cb-nav-icon,.cb-nav a:hover .cb-nav-icon{color:#79d6bb}
+
     .cb-nav a{border:0;background:transparent;color:#b9cfca!important;padding:10px 12px;border-radius:9px;display:flex;align-items:center;gap:11px;text-align:left;text-decoration:none!important;margin:1px 0;font-size:12px;font-weight:500;min-height:39px;transition:background .15s,color .15s}
     .cb-nav a:hover,.cb-nav a:focus-visible,.cb-nav a[aria-current=page]{background:var(--cb-sidebar-soft);color:#fff!important}
     .cb-nav a[aria-current=page]{box-shadow:inset 3px 0 #56c4a8;font-weight:700}
@@ -144,7 +157,10 @@
     ]}
   ];
   // Sidebar phẳng giống BAOTRI Mini: nhóm có tiêu đề, các mục luôn hiển thị.
-  const navHtml = groups.map(group => {
+  // Menu nhóm dùng details/summary nguyên bản của trình duyệt:
+  // bấm tiêu đề nhóm để mở, bấm lần nữa để thu gọn, không cần JS toggle.
+  const navHtml = groups.map((group,index) => {
+    let groupActive = false;
     const links = group.items.map(([icon,label,target]) => {
       const href = url(target);
       const targetPath = new URL(href).pathname.toLowerCase();
@@ -152,10 +168,13 @@
       const active = path === targetPath ||
         (targetDir !== root.pathname.toLowerCase() && path.startsWith(targetDir)) ||
         (target === "index.html" && (path.endsWith("/") || path.endsWith("/index.html")));
-      return '<a href="' + esc(href) + '"' + (active ? ' aria-current="page"' : '') +
+      if(active) groupActive = true;
+      return '<a class="cb-nav-link" href="' + esc(href) + '"' + (active ? ' aria-current="page"' : '') +
         '><span class="cb-nav-icon" aria-hidden="true">' + icon + '</span><span>' + esc(label) + '</span></a>';
     }).join("");
-    return '<div class="cb-nav-label">' + esc(group.label) + '</div><nav class="cb-nav">' + links + '</nav>';
+    return '<details class="cb-nav-group"' + (groupActive ? ' open' : '') + '>' +
+      '<summary class="cb-nav-group-title">' + esc(group.label) + '<span class="cb-nav-chevron" aria-hidden="true">⌄</span></summary>' +
+      '<nav class="cb-nav">' + links + '</nav></details>';
   }).join("");
 
   const app=document.createElement("div");
