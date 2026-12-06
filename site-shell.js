@@ -33,15 +33,7 @@
     .cb-brand-icon{width:40px;height:40px;flex:0 0 40px;border-radius:12px;background:#1e7567;display:grid;place-items:center;color:#fff;font-size:15px;font-weight:800;letter-spacing:-1px}
     .cb-brand-copy b{display:block;letter-spacing:1.8px;font-size:16px;color:#fff;line-height:1.3}
     .cb-brand-copy small{display:block;font-size:8px;letter-spacing:1px;color:#91b5ac;margin-top:3px}
-    .cb-nav-group{margin:5px 0 7px}
-    .cb-nav-group-toggle{width:100%;border:0;background:transparent;color:#a9c2bb;padding:10px 11px;border-radius:9px;display:flex;align-items:center;gap:10px;text-align:left;font:700 10px 'Be Vietnam Pro',Arial,sans-serif;letter-spacing:1.05px;cursor:pointer;transition:background .15s,color .15s}
-    .cb-nav-group-toggle:hover,.cb-nav-group-toggle[aria-expanded=true]{background:#1a403a;color:#fff}
-    .cb-nav-group-toggle .cb-group-icon{width:18px;flex:0 0 18px;text-align:center;font-size:15px;color:#79b5a5}
-    .cb-nav-group-toggle .cb-group-chevron{margin-left:auto;font-size:13px;transition:transform .18s;color:#8eaaa2}
-    .cb-nav-group-toggle[aria-expanded=true] .cb-group-chevron{transform:rotate(90deg);color:#79d6bb}
-    .cb-nav-group-panel{display:none;padding:3px 0 2px 7px}
-    .cb-nav-group-panel.is-open{display:grid;gap:2px}
-    .cb-nav{display:grid;gap:2px}
+    .cb-nav{display:grid;gap:2px;margin-bottom:10px}
     .cb-nav a{border:0;background:transparent;color:#b9cfca!important;padding:10px 12px;border-radius:9px;display:flex;align-items:center;gap:11px;text-align:left;text-decoration:none!important;margin:1px 0;font-size:12px;font-weight:500;min-height:39px;transition:background .15s,color .15s}
     .cb-nav a:hover,.cb-nav a:focus-visible,.cb-nav a[aria-current=page]{background:var(--cb-sidebar-soft);color:#fff!important}
     .cb-nav a[aria-current=page]{box-shadow:inset 3px 0 #56c4a8;font-weight:700}
@@ -151,24 +143,19 @@
       ["✉","Liên hệ","LienHe.htm"]
     ]}
   ];
-  const navHtml = groups.map((group,index) => {
-    const groupId="cb-nav-group-"+index;
-    const items=group.items.map(([icon,label,target])=>{
-      const href=url(target);
-      const targetUrl=new URL(href);
-      const targetPath=targetUrl.pathname.toLowerCase();
-      const targetDir=targetPath.slice(0,targetPath.lastIndexOf("/") + 1);
-      const active=path===targetPath || (targetDir!==root.pathname.toLowerCase() && path.startsWith(targetDir)) || (target==="index.html"&&(path.endsWith("/")||path.endsWith("/index.html")));
-      return {icon,label,href,active};
-    });
-    const expanded=items.some(item=>item.active);
-    const links=items.map(item =>
-      '<a href="'+esc(item.href)+'"'+(item.active?' aria-current="page"':'')+'><span class="cb-nav-icon" aria-hidden="true">'+item.icon+'</span><span>'+esc(item.label)+'</span></a>'
-    ).join("");
-    return '<section class="cb-nav-group">'+
-      '<button class="cb-nav-group-toggle" type="button" aria-expanded="'+String(expanded)+'" aria-controls="'+groupId+'">'+
-      '<span class="cb-group-icon" aria-hidden="true">'+group.icon+'</span><span>'+esc(group.label)+'</span><span class="cb-group-chevron" aria-hidden="true">›</span></button>'+
-      '<nav class="cb-nav cb-nav-group-panel'+(expanded?' is-open':'')+'" id="'+groupId+'">'+links+'</nav></section>';
+  // Sidebar phẳng giống BAOTRI Mini: nhóm có tiêu đề, các mục luôn hiển thị.
+  const navHtml = groups.map(group => {
+    const links = group.items.map(([icon,label,target]) => {
+      const href = url(target);
+      const targetPath = new URL(href).pathname.toLowerCase();
+      const targetDir = targetPath.slice(0,targetPath.lastIndexOf("/") + 1);
+      const active = path === targetPath ||
+        (targetDir !== root.pathname.toLowerCase() && path.startsWith(targetDir)) ||
+        (target === "index.html" && (path.endsWith("/") || path.endsWith("/index.html")));
+      return '<a href="' + esc(href) + '"' + (active ? ' aria-current="page"' : '') +
+        '><span class="cb-nav-icon" aria-hidden="true">' + icon + '</span><span>' + esc(label) + '</span></a>';
+    }).join("");
+    return '<div class="cb-nav-label">' + esc(group.label) + '</div><nav class="cb-nav">' + links + '</nav>';
   }).join("");
 
   const app=document.createElement("div");
@@ -186,7 +173,7 @@
     <div class="cb-workspace">
       <header class="cb-topbar">
         <button class="cb-mobile-toggle" type="button" aria-label="Mở danh mục" aria-expanded="false" aria-controls="cb-sidebar">☰</button>
-        <div class="cb-page-heading-wrap"><span class="cb-eyebrow">CUABIEN247 · KHO TRI THỨC KỸ THUẬT</span><h1>${esc(title)}</h1></div>
+        <div class="cb-page-heading-wrap"><span class="cb-eyebrow">CUABIEN247 · HỆ SINH THÁI TRI THỨC 247</span><h1>${esc(title)}</h1></div>
         <span class="cb-topbar-note">Chia sẻ kiến thức · Kết nối cộng đồng</span>
       </header>
       <main class="cb-content-area"><div class="cb-content-card"><div id="cb-page-content"></div></div></main>
@@ -198,19 +185,6 @@
   while(document.body.firstChild) page.appendChild(document.body.firstChild);
   document.body.appendChild(app);
   document.body.dataset.cuabienShell="ready";
-
-  // Delegate menu toggling at the app root so clicks on the label or chevron
-  // are handled consistently, even if nested elements are added later.
-  app.addEventListener("click",event=>{
-    const button=event.target.closest&&event.target.closest(".cb-nav-group-toggle");
-    if(!button||!app.contains(button))return;
-    event.preventDefault();
-    const panel=button.nextElementSibling;
-    if(!panel||!panel.classList.contains("cb-nav-group-panel"))return;
-    const open=button.getAttribute("aria-expanded")==="true";
-    button.setAttribute("aria-expanded",String(!open));
-    panel.classList.toggle("is-open",!open);
-  },true);
 
   const toggle=app.querySelector(".cb-mobile-toggle");
   const backdrop=app.querySelector(".cb-sidebar-backdrop");
