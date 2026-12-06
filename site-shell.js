@@ -328,7 +328,7 @@
 
       if (push) {
         const relative = destination.pathname.slice(rootPath.length) + destination.search;
-        history.pushState({ cuabienPage: destination.href }, "", "#/" + relative);
+        history.pushState({ cuabienPage: destination.href }, "", root.pathname + "#/" + relative);
       }
       const firstHeading = page.querySelector("h1,.page-title,.featured-title");
       if (firstHeading) firstHeading.classList.add("cb-page-heading");
@@ -364,8 +364,13 @@
   });
 
   const initialRoute = location.hash.startsWith("#/") ? new URL(location.hash.slice(2), root) : null;
-  history.replaceState({ cuabienPage: (initialRoute || currentPageUrl).href }, "", location.href);
-  if (initialRoute && initialRoute.href !== currentPageUrl.href) loadPage(initialRoute, { push: false });
+  const initialRelative = currentPageUrl.pathname.startsWith(root.pathname)
+    ? currentPageUrl.pathname.slice(root.pathname.length) + currentPageUrl.search
+    : "";
+  const canonicalRoute = initialRoute || (initialRelative && !/^index[.]html$/i.test(initialRelative) ? new URL(initialRelative, root) : null);
+  const initialHash = canonicalRoute ? "#/" + canonicalRoute.pathname.slice(root.pathname.length) + canonicalRoute.search : "";
+  history.replaceState({ cuabienPage: (canonicalRoute || homeUrl).href }, "", root.pathname + initialHash);
+  if (canonicalRoute && canonicalRoute.href !== currentPageUrl.href) loadPage(canonicalRoute, { push: false });
   else {
     const heading=page.querySelector("h1,.page-title,.featured-title");
     if(heading) heading.classList.add("cb-page-heading");
