@@ -199,14 +199,18 @@
   document.body.appendChild(app);
   document.body.dataset.cuabienShell="ready";
 
-  app.querySelectorAll(".cb-nav-group-toggle").forEach(button=>{
-    button.addEventListener("click",()=>{
-      const panel=app.querySelector("#"+CSS.escape(button.getAttribute("aria-controls")));
-      const open=button.getAttribute("aria-expanded")==="true";
-      button.setAttribute("aria-expanded",String(!open));
-      panel.classList.toggle("is-open",!open);
-    });
-  });
+  // Delegate menu toggling at the app root so clicks on the label or chevron
+  // are handled consistently, even if nested elements are added later.
+  app.addEventListener("click",event=>{
+    const button=event.target.closest&&event.target.closest(".cb-nav-group-toggle");
+    if(!button||!app.contains(button))return;
+    event.preventDefault();
+    const panel=button.nextElementSibling;
+    if(!panel||!panel.classList.contains("cb-nav-group-panel"))return;
+    const open=button.getAttribute("aria-expanded")==="true";
+    button.setAttribute("aria-expanded",String(!open));
+    panel.classList.toggle("is-open",!open);
+  },true);
 
   const toggle=app.querySelector(".cb-mobile-toggle");
   const backdrop=app.querySelector(".cb-sidebar-backdrop");
