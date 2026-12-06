@@ -33,6 +33,14 @@
     .cb-brand-icon{width:40px;height:40px;flex:0 0 40px;border-radius:12px;background:#1e7567;display:grid;place-items:center;color:#fff;font-size:15px;font-weight:800;letter-spacing:-1px}
     .cb-brand-copy b{display:block;letter-spacing:1.8px;font-size:16px;color:#fff;line-height:1.3}
     .cb-brand-copy small{display:block;font-size:8px;letter-spacing:1px;color:#91b5ac;margin-top:3px}
+    .cb-main-nav,.cb-utility-nav{display:grid;gap:2px}
+    .cb-main-nav{margin:0 0 12px}
+    .cb-utility-nav{margin-top:12px;padding-top:12px;border-top:1px solid #31534d}
+    .cb-main-nav .cb-nav-link,.cb-utility-nav .cb-nav-link{border:0;background:transparent;color:#b9cfca!important;padding:10px 12px;border-radius:9px;display:flex;align-items:center;gap:11px;text-align:left;text-decoration:none!important;margin:1px 0;font-size:12px;font-weight:500;min-height:39px;transition:background .15s,color .15s}
+    .cb-main-nav .cb-nav-link:hover,.cb-main-nav .cb-nav-link:focus-visible,.cb-main-nav .cb-nav-link[aria-current=page],.cb-utility-nav .cb-nav-link:hover,.cb-utility-nav .cb-nav-link:focus-visible,.cb-utility-nav .cb-nav-link[aria-current=page]{background:var(--cb-sidebar-soft);color:#fff!important}
+    .cb-main-nav .cb-nav-link[aria-current=page],.cb-utility-nav .cb-nav-link[aria-current=page]{box-shadow:inset 3px 0 #56c4a8;font-weight:700}
+    .cb-main-nav .cb-nav-icon,.cb-utility-nav .cb-nav-icon{width:18px;flex:0 0 18px;text-align:center;font-size:15px;color:#91b5ac}
+    .cb-main-nav .cb-nav-link[aria-current=page] .cb-nav-icon,.cb-main-nav .cb-nav-link:hover .cb-nav-icon,.cb-utility-nav .cb-nav-link[aria-current=page] .cb-nav-icon,.cb-utility-nav .cb-nav-link:hover .cb-nav-icon{color:#79d6bb}
     .cb-nav-group{margin:5px 0 8px;border-radius:9px}
     .cb-nav-group-title{list-style:none;display:flex;align-items:center;justify-content:space-between;gap:8px;padding:10px 11px;border-radius:9px;color:#91aaa3;font-size:10px;letter-spacing:1.05px;font-weight:700;cursor:pointer;user-select:none}
     .cb-nav-group-title::-webkit-details-marker{display:none}
@@ -133,51 +141,44 @@
   `;
   document.head.append(style);
 
-  const groups = [
-    {label:"TỔNG QUAN",icon:"⌂",items:[["⌂","Trang chủ","index.html"]]},
-    {label:"TÀI LIỆU KỸ THUẬT",icon:"▤",items:[
-      ["ϟ","Điện tử – Vi mạch","Tai_Lieu/Dien_Tu/Dien_Tu_Vi_Mach.htm"],
-      ["⌘","Vi điều khiển","Tai_Lieu/Dien_Tu/Vi_Dieu_Khien/Vi_Dieu_Khien.html"],
-      ["▦","Máy tính & Phần cứng","Tai_Lieu/May_Tinh/PC_Thiet_Bi_Ngoai_Vi.htm"],
-      ["⌁","Tin học – Internet – IoT","Tai_Lieu/May_Tinh/TinHoc_Internet_IoT.htm"],
-      ["⌨","Lập trình","Tai_Lieu/Lap_Trinh/Ngon_Ngu_Lap_Trinh.htm"],
-      ["◎","Thiết kế website","Tai_Lieu/Thiet_Ke_Web/Thiet_Ke_Web.htm"]
-    ]},
-    {label:"KHO TẢI XUỐNG",icon:"⇩",items:[
-      ["⚙","Driver","Download_Drivers.htm"],
-      ["⇩","Phần mềm","Download_Phanmem.htm"]
-    ]},
-    {label:"HỆ SINH THÁI 247",icon:"◉",items:[
-      ["↗","Vieclamhp247","https://vieclamhp247.com"],
-      ["↗","BaotriMini","https://baotri.vieclamhp247.com"],
-      ["↗","Loto_Lab","https://loto.vieclamhp247.com"]
-    ]},
-    {label:"CÔNG CỤ & KẾT NỐI",icon:"⌘",items:[
-      ["⌕","Tra cứu mã SMD","Marking%20smd.html"],
-      ["✉","Liên hệ","LienHe.htm"]
-    ]}
+  const mainItems = [
+    ["⌂","Trang chủ","index.html"],
+    ["ϟ","Điện tử – Vi mạch","Tai_Lieu/Dien_Tu/Dien_Tu_Vi_Mach.htm"],
+    ["⌘","Vi điều khiển","Tai_Lieu/Dien_Tu/Vi_Dieu_Khien/Vi_Dieu_Khien.html"],
+    ["▦","Máy tính & Phần cứng","Tai_Lieu/May_Tinh/PC_Thiet_Bi_Ngoai_Vi.htm"],
+    ["⌁","Tin học – Internet – IoT","Tai_Lieu/May_Tinh/TinHoc_Internet_IoT.htm"],
+    ["⌨","Lập trình","Tai_Lieu/Lap_Trinh/Ngon_Ngu_Lap_Trinh.htm"],
+    ["◎","Thiết kế website","Tai_Lieu/Thiet_Ke_Web/Thiet_Ke_Web.htm"],
+    ["⚙","Driver","Download_Drivers.htm"],
+    ["⇩","Phần mềm","Download_Phanmem.htm"]
   ];
-  // Sidebar phẳng giống BAOTRI Mini: nhóm có tiêu đề, các mục luôn hiển thị.
-  // Menu nhóm dùng details/summary nguyên bản của trình duyệt:
-  // bấm tiêu đề nhóm để mở, bấm lần nữa để thu gọn, không cần JS toggle.
-  const navHtml = groups.map((group,index) => {
-    let groupActive = false;
-    const links = group.items.map(([icon,label,target]) => {
-      const href = url(target);
-      const targetPath = new URL(href).pathname.toLowerCase();
-      const targetDir = targetPath.slice(0,targetPath.lastIndexOf("/") + 1);
-      const active = path === targetPath ||
-        (targetDir !== root.pathname.toLowerCase() && path.startsWith(targetDir)) ||
-        (target === "index.html" && (path.endsWith("/") || path.endsWith("/index.html")));
-      if(active) groupActive = true;
-      const external = /^https?:\/\//i.test(target);
-      return '<a class="cb-nav-link" href="' + esc(href) + '"' + (external ? ' target="_blank" rel="noopener noreferrer"' : '') + (active ? ' aria-current="page"' : '') +
-        '><span class="cb-nav-icon" aria-hidden="true">' + icon + '</span><span>' + esc(label) + '</span></a>';
-    }).join("");
-    return '<details class="cb-nav-group"' + (groupActive ? ' open' : '') + '>' +
-      '<summary class="cb-nav-group-title">' + esc(group.label) + '<span class="cb-nav-chevron" aria-hidden="true">⌄</span></summary>' +
-      '<nav class="cb-nav">' + links + '</nav></details>';
+  const ecosystemItems = [
+    ["↗","Vieclamhp247","https://vieclamhp247.com"],
+    ["↗","BaotriMini","https://baotri.vieclamhp247.com"],
+    ["↗","Loto_Lab","https://loto.vieclamhp247.com"]
+  ];
+  const utilityItems = [
+    ["⌕","Tra cứu mã SMD","Marking%20smd.html"],
+    ["✉","Liên hệ","LienHe.htm"]
+  ];
+  const makeLinks = (items) => items.map(([icon,label,target]) => {
+    const href = url(target);
+    const targetPath = new URL(href).pathname.toLowerCase();
+    const targetDir = targetPath.slice(0,targetPath.lastIndexOf("/") + 1);
+    const active = path === targetPath ||
+      (targetDir !== root.pathname.toLowerCase() && path.startsWith(targetDir)) ||
+      (target === "index.html" && (path.endsWith("/") || path.endsWith("/index.html")));
+    const external = /^https?:\\/\\//i.test(target);
+    return '<a class="cb-nav-link" href="' + esc(href) + '"' + (external ? ' target="_blank" rel="noopener noreferrer"' : '') + (active ? ' aria-current="page"' : '') +
+      '><span class="cb-nav-icon" aria-hidden="true">' + icon + '</span><span>' + esc(label) + '</span></a>';
   }).join("");
+  const ecosystemActive = ecosystemItems.some(([, ,target]) => path === new URL(url(target)).pathname.toLowerCase());
+  const navHtml =
+    '<nav class="cb-main-nav" aria-label="Danh mục chính">' + makeLinks(mainItems) + '</nav>' +
+    '<details class="cb-nav-group cb-ecosystem"' + (ecosystemActive ? ' open' : '') + '>' +
+      '<summary class="cb-nav-group-title">HỆ SINH THÁI 247<span class="cb-nav-chevron" aria-hidden="true">⌄</span></summary>' +
+      '<nav class="cb-nav">' + makeLinks(ecosystemItems) + '</nav></details>' +
+    '<nav class="cb-utility-nav" aria-label="Công cụ và liên hệ">' + makeLinks(utilityItems) + '</nav>';
 
   const app=document.createElement("div");
   app.id="cuabien-app";
