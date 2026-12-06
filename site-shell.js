@@ -168,7 +168,7 @@
     const active = path === targetPath ||
       (targetDir !== root.pathname.toLowerCase() && path.startsWith(targetDir)) ||
       (target === "index.html" && (path.endsWith("/") || path.endsWith("/index.html")));
-    const external = /^https?:\\/\\//i.test(target);
+    const external = /^https?:\/\//i.test(target);
     return '<a class="cb-nav-link" href="' + esc(href) + '"' + (external ? ' target="_blank" rel="noopener noreferrer"' : '') + (active ? ' aria-current="page"' : '') +
       '><span class="cb-nav-icon" aria-hidden="true">' + icon + '</span><span>' + esc(label) + '</span></a>';
   }).join("");
