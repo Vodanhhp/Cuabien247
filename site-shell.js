@@ -87,6 +87,53 @@
     }
     @media(prefers-reduced-motion:reduce) { html{scroll-behavior:auto} *,*::before,*::after{transition:none!important} }
   `;
+
+  style.textContent += `
+    body > *:not(#cuabien-app) { display:none!important; }
+    #cuabien-app { display:block; min-height:100vh; }
+    .cb-topline,.cb-header,.cb-nav { display:none!important; }
+    .cb-sidebar { position:fixed; inset:0 auto 0 0; z-index:300; width:258px; display:flex; flex-direction:column; overflow-y:auto; background:#fff; border-right:1px solid var(--cb-line); box-shadow:3px 0 18px #173b2810; }
+    .cb-side-brand { display:flex; align-items:center; gap:12px; padding:22px 18px 20px; text-decoration:none!important; border-bottom:1px solid var(--cb-line); }
+    .cb-side-brand .cb-brand-mark { flex:0 0 44px; }
+    .cb-side-brand .cb-brand-name { font-size:20px; }
+    .cb-side-brand .cb-brand-tag { font-size:9px; line-height:1.4; }
+    .cb-side-caption { padding:19px 18px 7px; color:#829087; font-size:10px; font-weight:800; letter-spacing:1px; text-transform:uppercase; }
+    .cb-side-nav { display:grid; gap:3px; padding:0 10px; }
+    .cb-side-nav a { display:flex; align-items:center; gap:11px; min-height:42px; padding:8px 11px; border-radius:8px; color:#42584a!important; text-decoration:none!important; font-size:13px; font-weight:600; transition:background .15s,color .15s; }
+    .cb-side-nav a span:first-child { width:20px; text-align:center; font-size:16px; color:#64816e; }
+    .cb-side-nav a:hover,.cb-side-nav a[aria-current="page"] { color:#146c43!important; background:#eaf6ef; }
+    .cb-side-nav a[aria-current="page"] { font-weight:750; box-shadow:inset 3px 0 #198754; }
+    .cb-side-bottom { margin-top:auto; padding:14px 16px 18px; border-top:1px solid var(--cb-line); color:#87948b; font-size:11px; line-height:1.6; }
+    .cb-workspace { min-height:100vh; margin-left:258px; display:flex; flex-direction:column; }
+    .cb-work-topbar { min-height:62px; display:flex; align-items:center; justify-content:space-between; gap:14px; padding:10px 28px; background:#fff; border-bottom:1px solid var(--cb-line); }
+    .cb-work-topbar strong { color:#285b3e; font-size:14px; }
+    .cb-work-topbar span { color:var(--cb-muted); font-size:12px; }
+    .cb-layout { width:min(1440px,100%); margin:22px auto 30px; padding:0 26px; display:grid; grid-template-columns:minmax(0,1fr) 250px; gap:18px; flex:1; align-items:start; }
+    .cb-main { padding:22px; }
+    .cb-footer { margin-left:0; }
+    .cb-mobile-toggle { display:none; border:1px solid var(--cb-line); background:#f5faf6; color:#176b43; border-radius:8px; padding:8px 11px; font:inherit; font-weight:700; cursor:pointer; }
+    .cb-sidebar-overlay { display:none; }
+    @media(max-width:1050px) {
+      .cb-layout { grid-template-columns:minmax(0,1fr); }
+      .cb-aside { grid-template-columns:repeat(2,minmax(0,1fr)); }
+    }
+    @media(max-width:760px) {
+      .cb-sidebar { transform:translateX(-105%); transition:transform .22s ease; width:min(285px,86vw); }
+      #cuabien-app.cb-menu-open .cb-sidebar { transform:translateX(0); }
+      .cb-sidebar-overlay { display:block; position:fixed; inset:0; z-index:250; background:#10291d80; opacity:0; pointer-events:none; transition:opacity .2s ease; }
+      #cuabien-app.cb-menu-open .cb-sidebar-overlay { opacity:1; pointer-events:auto; }
+      .cb-workspace { margin-left:0; }
+      .cb-work-topbar { min-height:58px; padding:9px 14px; }
+      .cb-mobile-toggle { display:inline-flex; align-items:center; gap:7px; }
+      .cb-work-topbar span { display:none; }
+      .cb-layout { margin:13px auto 20px; padding:0 11px; gap:12px; }
+      .cb-main { padding:14px; }
+      .cb-aside { grid-template-columns:minmax(0,1fr); }
+      .cb-footer { padding:16px 12px; }
+    }
+    @media(prefers-reduced-motion:reduce) { .cb-sidebar,.cb-sidebar-overlay { transition:none!important; } }
+  `;
+
   document.head.append(style);
 
   const app = document.createElement("div");
@@ -105,41 +152,57 @@
   }).join("");
 
   app.innerHTML = `
-    <div class="cb-topline"></div>
-    <header class="cb-header"><div class="cb-header-inner">
-      <a class="cb-brand" href="${url("index.html")}" aria-label="CuaBien247 - Trang chủ">
-        <span class="cb-brand-mark">247</span><span><span class="cb-brand-name">CuaBien247</span><span class="cb-brand-tag">HỆ SINH THÁI TRI THỨC • CÔNG NGHỆ • KẾT NỐI</span></span>
+    <aside class="cb-sidebar" id="cb-sidebar" aria-label="Danh mục website">
+      <a class="cb-side-brand" href="${url("index.html")}" aria-label="CuaBien247 - Trang chủ">
+        <span class="cb-brand-mark">247</span><span><span class="cb-brand-name">CuaBien247</span><span class="cb-brand-tag">TRI THỨC • CÔNG NGHỆ • KẾT NỐI</span></span>
       </a>
-      <div class="cb-header-note">Chia sẻ kiến thức · Kết nối cộng đồng · Phát triển kỹ năng</div>
-    </div></header>
-    <nav class="cb-nav" aria-label="Điều hướng chính"><div class="cb-nav-inner">
-      <button class="cb-nav-toggle" type="button" aria-expanded="false">☰ &nbsp; Danh mục</button>
-      <div class="cb-nav-links">${nav}</div>
-    </div></nav>
-    <div class="cb-layout"><main class="cb-main"><div id="cb-page-content"></div></main>
-      <aside class="cb-aside">
-        <section class="cb-widget"><h2>Truy cập nhanh</h2><div class="cb-quicklinks">
-          <a href="${url("Marking%20smd.html")}">⌕ Tra cứu mã linh kiện SMD</a>
-          <a href="https://www.alldatasheet.com/" target="_blank" rel="noopener noreferrer">▤ Tra cứu Datasheet</a>
-          <a href="${url("Tai_Lieu/Dien_Tu/Schematic/Mainboard.htm")}">⌁ Sơ đồ mạch điện tử</a>
-          <a href="${url("Tai_Lieu/Dien_Tu/Vi_Dieu_Khien/VDK_Arduino.htm")}">⌘ Vi điều khiển & Arduino</a>
-        </div></section>
-        <section class="cb-widget"><h2>Danh mục nội dung</h2><div class="cb-quicklinks">
-          <a href="${url("Tai_Lieu/Dien_Tu/Dien_Tu_Vi_Mach.htm")}">Điện tử – Vi mạch số</a>
-          <a href="${url("Tai_Lieu/May_Tinh/TinHoc_Internet_IoT.htm")}">Tin học – Internet – IoT</a>
-          <a href="${url("Tai_Lieu/Lap_Trinh/Ngon_Ngu_Lap_Trinh.htm")}">Lập trình</a>
-          <a href="${url("Tai_Lieu/Thiet_Ke_Web/Thiet_Ke_Web.htm")}">Thiết kế website</a>
-        </div></section>
-        <section class="cb-widget"><h2>Kho tải xuống</h2><div class="cb-quicklinks">
-          <a href="${url("Download_Windows.htm")}">Hệ điều hành Windows</a>
-          <a href="${url("Download_Drivers.htm")}">Driver phần cứng</a>
-          <a href="${url("Download_Phanmem.htm")}">Phần mềm tiện ích</a>
-          <a href="${url("Download_AntiVirus.htm")}">Phần mềm bảo mật</a>
-        </div></section>
-        <section class="cb-widget"><h2>Về CuaBien247</h2><p>Không gian chia sẻ tài liệu, kiến thức kỹ thuật và công cụ hữu ích dành cho cộng đồng yêu công nghệ.</p></section>
-      </aside>
+      <div class="cb-side-caption">Điều hướng</div>
+      <nav class="cb-side-nav" aria-label="Điều hướng chính">${nav}</nav>
+      <div class="cb-side-caption">Tra cứu nhanh</div>
+      <nav class="cb-side-nav" aria-label="Công cụ tra cứu">
+        <a href="${url("Marking%20smd.html")}"><span>⌕</span>Tra cứu mã linh kiện SMD</a>
+        <a href="https://www.alldatasheet.com/" target="_blank" rel="noopener noreferrer"><span>▤</span>Tra cứu Datasheet</a>
+        <a href="${url("Tai_Lieu/Dien_Tu/Schematic/Mainboard.htm")}"><span>⌁</span>Sơ đồ mạch điện tử</a>
+      </nav>
+      <div class="cb-side-caption">Thư viện</div>
+      <nav class="cb-side-nav" aria-label="Thư viện tài liệu">
+        <a href="${url("Download_Windows.htm")}"><span>▣</span>Windows</a>
+        <a href="${url("Download_Drivers.htm")}"><span>⚙</span>Driver phần cứng</a>
+        <a href="${url("Download_Phanmem.htm")}"><span>⇩</span>Phần mềm tiện ích</a>
+        <a href="${url("Download_AntiVirus.htm")}"><span>◈</span>Bảo mật</a>
+      </nav>
+      <div class="cb-side-caption">Kết nối</div>
+      <nav class="cb-side-nav"><a href="${url("LienHe.htm")}"><span>✉</span>Liên hệ</a></nav>
+      <div class="cb-side-bottom">CuaBien247<br>Chia sẻ kiến thức và kết nối cộng đồng.<br>© 2005–2026</div>
+    </aside>
+    <div class="cb-sidebar-overlay" aria-hidden="true"></div>
+    <div class="cb-workspace">
+      <header class="cb-work-topbar">
+        <div style="display:flex;align-items:center;gap:12px">
+          <button class="cb-mobile-toggle" type="button" aria-expanded="false" aria-controls="cb-sidebar">☰ <span>Danh mục</span></button>
+          <strong>${esc(title)}</strong>
+        </div>
+        <span>Không gian tri thức và công nghệ</span>
+      </header>
+      <div class="cb-layout"><main class="cb-main"><div id="cb-page-content"></div></main>
+        <aside class="cb-aside">
+          <section class="cb-widget"><h2>Truy cập nhanh</h2><div class="cb-quicklinks">
+            <a href="${url("Marking%20smd.html")}">⌕ Tra cứu mã linh kiện SMD</a>
+            <a href="https://www.alldatasheet.com/" target="_blank" rel="noopener noreferrer">▤ Tra cứu Datasheet</a>
+            <a href="${url("Tai_Lieu/Dien_Tu/Schematic/Mainboard.htm")}">⌁ Sơ đồ mạch điện tử</a>
+            <a href="${url("Tai_Lieu/Dien_Tu/Vi_Dieu_Khien/VDK_Arduino.htm")}">⌘ Vi điều khiển & Arduino</a>
+          </div></section>
+          <section class="cb-widget"><h2>Danh mục nội dung</h2><div class="cb-quicklinks">
+            <a href="${url("Tai_Lieu/Dien_Tu/Dien_Tu_Vi_Mach.htm")}">Điện tử – Vi mạch số</a>
+            <a href="${url("Tai_Lieu/May_Tinh/TinHoc_Internet_IoT.htm")}">Tin học – Internet – IoT</a>
+            <a href="${url("Tai_Lieu/Lap_Trinh/Ngon_Ngu_Lap_Trinh.htm")}">Lập trình</a>
+            <a href="${url("Tai_Lieu/Thiet_Ke_Web/Thiet_Ke_Web.htm")}">Thiết kế website</a>
+          </div></section>
+          <section class="cb-widget"><h2>Về CuaBien247</h2><p>Không gian chia sẻ tài liệu, kiến thức kỹ thuật và công cụ hữu ích dành cho cộng đồng yêu công nghệ.</p></section>
+        </aside>
+      </div>
+      <footer class="cb-footer"><p><strong>CuaBien247</strong> · Chia sẻ kiến thức và kết nối cộng đồng</p><p>Nội dung được sắp xếp và cập nhật liên tục.</p></footer>
     </div>
-    <footer class="cb-footer"><p><strong>CuaBien247</strong> · Chia sẻ kiến thức và kết nối cộng đồng</p><p>© 2005–2026 CuaBien247. Nội dung được sắp xếp và cập nhật liên tục.</p></footer>
   `;
 
   const page = app.querySelector("#cb-page-content");
@@ -147,12 +210,18 @@
   document.body.appendChild(app);
   document.body.dataset.cuabienShell = "ready";
 
-  const toggle = app.querySelector(".cb-nav-toggle");
-  const links = app.querySelector(".cb-nav-links");
+  const toggle = app.querySelector(".cb-mobile-toggle");
+  const overlay = app.querySelector(".cb-sidebar-overlay");
+  const closeMenu = () => {
+    app.classList.remove("cb-menu-open");
+    toggle.setAttribute("aria-expanded", "false");
+  };
   toggle.addEventListener("click", () => {
-    const open = links.classList.toggle("is-open");
+    const open = app.classList.toggle("cb-menu-open");
     toggle.setAttribute("aria-expanded", String(open));
   });
+  overlay.addEventListener("click", closeMenu);
+  app.querySelectorAll(".cb-sidebar a").forEach((link) => link.addEventListener("click", closeMenu));
 
   // Internal HTML navigation stays in the same tab even on legacy pages using <base target="_blank">.
   document.addEventListener("click", (event) => {
