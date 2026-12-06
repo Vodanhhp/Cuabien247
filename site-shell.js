@@ -147,6 +147,11 @@
       ["⚙","Driver","Download_Drivers.htm"],
       ["⇩","Phần mềm","Download_Phanmem.htm"]
     ]},
+    {label:"HỆ SINH THÁI 247",icon:"◉",items:[
+      ["↗","Vieclamhp247","https://vieclamhp247.com"],
+      ["↗","BaotriMini","https://baotri.vieclamhp247.com"],
+      ["↗","Loto_Lab","https://loto.vieclamhp247.com"]
+    ]},
     {label:"CÔNG CỤ & KẾT NỐI",icon:"⌘",items:[
       ["⌕","Tra cứu mã SMD","Marking%20smd.html"],
       ["✉","Liên hệ","LienHe.htm"]
@@ -165,7 +170,8 @@
         (targetDir !== root.pathname.toLowerCase() && path.startsWith(targetDir)) ||
         (target === "index.html" && (path.endsWith("/") || path.endsWith("/index.html")));
       if(active) groupActive = true;
-      return '<a class="cb-nav-link" href="' + esc(href) + '"' + (active ? ' aria-current="page"' : '') +
+      const external = /^https?:\\/\\//i.test(target);
+      return '<a class="cb-nav-link" href="' + esc(href) + '"' + (external ? ' target="_blank" rel="noopener noreferrer"' : '') + (active ? ' aria-current="page"' : '') +
         '><span class="cb-nav-icon" aria-hidden="true">' + icon + '</span><span>' + esc(label) + '</span></a>';
     }).join("");
     return '<details class="cb-nav-group"' + (groupActive ? ' open' : '') + '>' +
