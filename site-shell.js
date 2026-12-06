@@ -3,7 +3,8 @@
   const script = document.currentScript;
   if (!script || !document.body || document.body.dataset.cuabienShell === "ready") return;
 
-  const root = new URL(".", script.src);
+  // CuaBien247 is hosted at the domain root; never derive the SPA base from a nested page URL.
+  const root = new URL("/", location.origin);
   const url = (path = "") => new URL(path, root).href;
   const esc = (value) => String(value).replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
   const title = document.title.replace(/\s*[|–-]\s*CuaBien247.*$/i, "").trim() || "Không gian tri thức và công nghệ";
