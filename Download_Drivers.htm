@@ -3,254 +3,207 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Kho Tải Driver Tự Động Cho Windows | CuaBien247</title>
+    <title>Thủ Thuật Máy Tính & Windows | CuaBien247</title>
     <style>
-        :root {
-            --primary: #2563eb;
-            --primary-hover: #1d4ed8;
-            --bg-page: #ffffff;
-            --bg-card: #f8fafc;
-            --text-dark: #1e293b;
-            --text-muted: #64748b;
-            --border: #e2e8f0;
-            --radius: 10px;
-        }
-
-        * {
-            box-sizing: border-box;
-            margin: 0;
-            padding: 0;
-        }
-
-        body {
-            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
-            background-color: var(--bg-page);
-            color: var(--text-dark);
-            line-height: 1.5;
-            font-size: 14.5px;
-            padding: 20px;
-        }
-
-        .page-header {
-            display: flex;
-            align-items: center;
-            justify-content: space-between;
-            flex-wrap: wrap;
-            gap: 12px;
-            margin-bottom: 20px;
-            padding-bottom: 12px;
-            border-bottom: 2px solid #eff6ff;
-        }
-
-        .page-title {
-            font-size: 20px;
-            font-weight: 700;
-            color: var(--text-dark);
-            display: flex;
-            align-items: center;
-            gap: 8px;
-        }
-
-        .btn-back {
-            display: inline-flex;
-            align-items: center;
-            gap: 6px;
-            background: #eff6ff;
-            color: var(--primary);
-            border: 1px solid #bfdbfe;
-            text-decoration: none;
-            padding: 7px 14px;
-            border-radius: 999px;
-            font-size: 13px;
-            font-weight: 600;
-            transition: all 0.2s ease;
-        }
-
-        .btn-back:hover {
-            background: var(--primary);
-            color: #ffffff;
-        }
-
-        /* Thẻ bài nổi bật */
-        .featured-card {
-            display: flex;
-            gap: 20px;
-            padding: 20px;
-            background: var(--bg-card);
-            border: 1px solid var(--border);
-            border-radius: var(--radius);
-            margin-bottom: 22px;
-            transition: all 0.2s ease;
-        }
-
-        .featured-card:hover {
-            background: #ffffff;
-            border-color: var(--primary);
-            box-shadow: 0 6px 16px rgba(37, 99, 235, 0.08);
-        }
-
-        .featured-thumb {
-            width: 240px;
-            height: 185px;
-            flex-shrink: 0;
-            border-radius: 8px;
-            overflow: hidden;
-            border: 1px solid var(--border);
-            background: #ffffff;
-        }
-
-        .featured-thumb img {
-            width: 100%;
-            height: 100%;
-            object-fit: cover;
-        }
-
-        .featured-body {
-            flex: 1;
-            display: flex;
-            flex-direction: column;
-            gap: 8px;
-        }
-
-        .featured-title {
-            font-size: 17px;
-            font-weight: 700;
-            color: var(--primary);
-            text-transform: uppercase;
-            line-height: 1.4;
-        }
-
-        .featured-meta {
-            display: flex;
-            flex-wrap: wrap;
-            gap: 14px;
-            font-size: 12.5px;
-            color: var(--text-muted);
-        }
-
-        .featured-desc {
-            font-size: 14px;
-            color: var(--text-dark);
-            text-align: justify;
-            margin-top: 4px;
-        }
-
-        .featured-footer {
-            margin-top: auto;
-            padding-top: 8px;
-            display: flex;
-            justify-content: flex-end;
-        }
-
-        .btn-more {
-            display: inline-flex;
-            align-items: center;
-            gap: 6px;
-            background: var(--primary);
-            color: #ffffff;
-            text-decoration: none;
-            padding: 8px 18px;
-            border-radius: 999px;
-            font-size: 13px;
-            font-weight: 600;
-            transition: background 0.2s ease;
-        }
-
-        .btn-more:hover {
-            background: var(--primary-hover);
-        }
-
-        /* Lưới các bộ Driver khác bên dưới */
-        .sub-grid {
-            display: grid;
-            grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
-            gap: 14px;
-        }
-
-        .sub-card {
-            display: flex;
-            flex-direction: column;
-            justify-content: space-between;
-            gap: 10px;
-            padding: 16px;
-            background: var(--bg-card);
-            border: 1px solid var(--border);
-            border-radius: var(--radius);
-            text-decoration: none;
-            color: var(--text-dark);
-            transition: all 0.2s ease;
-        }
-
-        .sub-card:hover {
-            background: #ffffff;
-            border-color: var(--primary);
-            box-shadow: 0 4px 12px rgba(37, 99, 235, 0.08);
-            transform: translateY(-2px);
-        }
-
-        .sub-card h3 {
-            font-size: 15px;
-            font-weight: 700;
-            color: var(--primary);
-            line-height: 1.4;
-        }
-
-        .sub-card span {
-            font-size: 12.5px;
-            color: var(--text-muted);
-            font-weight: 600;
-        }
-
-        @media (max-width: 720px) {
-            body { padding: 12px; }
-            .featured-card {
-                flex-direction: column;
-            }
-            .featured-thumb {
-                width: 100%;
-                height: 200px;
-            }
-            .btn-more {
-                width: 100%;
-                justify-content: center;
-            }
-        }
+        :root{--tip-primary:#167548;--tip-ink:#1e293b;--tip-muted:#64748b;--tip-line:#e2e8f0;--tip-bg:#f8fafc}
+        *{box-sizing:border-box}
+        body{margin:0;padding:20px;font-family:Arial,Helvetica,sans-serif;color:var(--tip-ink);font-size:14.5px;line-height:1.55;background:#fff}
+        .tip-header{display:flex;justify-content:space-between;align-items:flex-start;gap:12px;flex-wrap:wrap;margin-bottom:16px;padding-bottom:14px;border-bottom:1px solid var(--tip-line)}
+        .tip-heading h1{margin:0 0 5px;font-size:21px;line-height:1.3}
+        .tip-heading p{margin:0;color:var(--tip-muted)}
+        .tip-search{width:100%;max-width:440px;margin:14px 0 8px}
+        .tip-search input{width:100%;padding:11px 13px;border:1px solid var(--tip-line);border-radius:9px;font-size:14px;outline:none}
+        .tip-search input:focus{border-color:var(--tip-primary);box-shadow:0 0 0 3px #1675481a}
+        #tip-count{margin:7px 0 14px;color:var(--tip-muted);font-size:12.5px}
+        .tip-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(270px,1fr));gap:13px}
+        .tip-card{display:flex;flex-direction:column;min-height:190px;padding:16px;text-decoration:none;color:inherit;background:var(--tip-bg);border:1px solid var(--tip-line);border-radius:11px;transition:transform .16s ease,box-shadow .16s ease,border-color .16s ease}
+        .tip-card:hover{transform:translateY(-2px);background:#fff;border-color:var(--tip-primary);box-shadow:0 5px 16px #0f172a12}
+        .tip-card:focus-visible{outline:3px solid #16754855;outline-offset:2px}
+        .tip-top,.tip-footer{display:flex;justify-content:space-between;align-items:center;gap:8px}
+        .tip-number{font-weight:700;color:var(--tip-primary);font-size:12px}
+        .tip-tag{font-size:11px;color:#166344;background:#e8f4ed;padding:4px 8px;border-radius:99px}
+        .tip-title{font-size:15px;line-height:1.4;margin:13px 0 8px;color:#1e293b}
+        .tip-desc{font-size:13px;color:#526173;margin:0 0 14px}
+        .tip-footer{margin-top:auto;padding-top:10px;border-top:1px solid var(--tip-line);font-size:11.5px;color:var(--tip-muted)}
+        .tip-open{font-weight:700;color:var(--tip-primary);white-space:nowrap}
+        .tip-source{margin-top:18px;padding-top:12px;border-top:1px solid var(--tip-line);font-size:12px;color:var(--tip-muted)}
+        .tip-source a{color:var(--tip-primary)}
+        @media(max-width:600px){body{padding:12px}.tip-grid{grid-template-columns:1fr}.tip-card{min-height:unset}}
     </style>
     <script charset="utf-8" defer src="site-shell.js"></script>
 </head>
 <body>
-
-    <div class="page-header">
-        <h1 class="page-title">💿 Kho Tải Bộ Driver Tự Động Cho Windows</h1>
-        <a href="javascript:history.back()" class="btn-back">← Quay lại danh mục</a>
-    </div>
-
-    <!-- Bài viết nổi bật -->
-    <div class="featured-card">
-        <div class="featured-thumb">
-            <img src="Data/Hinh_Anh/aee5027dc417accb1130a99c16e150ad.jpeg" alt="Wandriver 7 (EasyDrv7) English">
+    <header class="tip-header">
+        <div class="tip-heading">
+            <h1>💡 Thủ Thuật Máy Tính & Windows</h1>
+            <p>Tổng hợp hướng dẫn cài đặt, xử lý lỗi và sử dụng máy tính</p>
         </div>
-        <div class="featured-body">
-            <h2 class="featured-title">WANDRIVER 7 (EASYDRV7) ENGLISH - BỘ DRIVER TỰ ĐỘNG, ĐẦY ĐỦ CHO WINDOWS</h2>
-            <div class="featured-meta">
-                <span>📅 Cập nhật: Thứ tư, 10/01/2018</span>
-                <span>✍️ Tác giả: Lâm Tính</span>
-                <span>👁️ Lượt xem: 123,839</span>
-            </div>
-            <p class="featured-desc">Bộ Offline Wandriver nay đã đổi thành EasyDrv là một công cụ phần mềm cài Driver bị thiếu cho Windows một cách nhanh chóng và hiệu quả, đặc biệt Wandriver 7 được cải tiến mạnh mẽ. Bản rebuild tiếng Anh mới nhất này giúp thao tác dễ dàng và trực quan hơn nhiều so với bản gốc tiếng Trung.</p>
-            <div class="featured-footer">
-                <a href="Download/Drivers/EazyDrv7_full.htm" target="_self" class="btn-more">👁 Xem thêm & Tải về</a>
-            </div>
-        </div>
-    </div>
+    </header>
+    <div class="tip-search"><input id="tip-search" type="search" placeholder="Tìm theo tên thủ thuật, nội dung hoặc chủ đề..." aria-label="Tìm thủ thuật"></div>
+    <p id="tip-count" aria-live="polite"></p>
+    <section class="tip-grid" id="tip-grid">
 
-    <!-- Danh sách các bộ Driver liên quan bên dưới (Bạn nhớ cập nhật lại href="#" cho các mục bên dưới theo file gốc) -->
-    <div class="sub-grid">
-        <a href="Download/Drivers/EazyDrv7_full.htm" target="_self" class="sub-card">
-            <h3>Wandriver 7 (EasyDrv7) - Bộ Driver Tự Động, Đầy Đủ Cho Windows</h3>
-            <span>Xem chi tiết →</span>
+        <a class="tip-card" href="https://lehait.net/huong-dan-tao-usb-cai-windows-bang-rufus/" target="_blank" rel="noopener noreferrer" aria-label="Đọc bài: Hướng dẫn tạo USB cài Windows bằng Rufus">
+            <div class="tip-top">
+                <span class="tip-number">01</span>
+                <span class="tip-tag">Windows · USB Boot</span>
+            </div>
+            <h2 class="tip-title">Hướng dẫn tạo USB cài Windows bằng Rufus</h2>
+            <p class="tip-desc">Tạo USB cài Windows hoặc USB khởi động để cài mới, sửa chữa hệ điều hành; hướng dẫn chọn cấu hình UEFI và Legacy.</p>
+            <div class="tip-footer">
+                <span>📅 22/01/2025</span>
+                <span class="tip-open">Đọc hướng dẫn ↗</span>
+            </div>
         </a>
-    </div>
 
+        <a class="tip-card" href="https://lehait.net/huong-dan-cai-dat-windows-voi-winnt-setup-chuan-legacy/" target="_blank" rel="noopener noreferrer" aria-label="Đọc bài: Hướng dẫn cài đặt Windows với WinNT Setup chuẩn Legacy">
+            <div class="tip-top">
+                <span class="tip-number">02</span>
+                <span class="tip-tag">Windows · Legacy</span>
+            </div>
+            <h2 class="tip-title">Hướng dẫn cài đặt Windows với WinNT Setup chuẩn Legacy</h2>
+            <p class="tip-desc">Cài Windows theo chuẩn Legacy/MBR từ môi trường WinPE bằng WinNT Setup, gồm chuẩn bị phân vùng và chọn bộ cài.</p>
+            <div class="tip-footer">
+                <span>📅 15/09/2024</span>
+                <span class="tip-open">Đọc hướng dẫn ↗</span>
+            </div>
+        </a>
+
+        <a class="tip-card" href="https://lehait.net/huong-dan-cai-dat-windows-voi-winnt-setup-chuan-uefi/" target="_blank" rel="noopener noreferrer" aria-label="Đọc bài: Hướng dẫn cài đặt Windows với WinNT Setup chuẩn UEFI">
+            <div class="tip-top">
+                <span class="tip-number">03</span>
+                <span class="tip-tag">Windows · UEFI</span>
+            </div>
+            <h2 class="tip-title">Hướng dẫn cài đặt Windows với WinNT Setup chuẩn UEFI</h2>
+            <p class="tip-desc">Cài Windows theo chuẩn UEFI/GPT, tạo phân vùng EFI và cấu hình WinNT Setup trong WinPE.</p>
+            <div class="tip-footer">
+                <span>📅 24/08/2024</span>
+                <span class="tip-open">Đọc hướng dẫn ↗</span>
+            </div>
+        </a>
+
+        <a class="tip-card" href="https://lehait.net/bung-ghost-windows-uefi-voi-acronis-true-image/" target="_blank" rel="noopener noreferrer" aria-label="Đọc bài: Bung Ghost Windows UEFI với Acronis True Image">
+            <div class="tip-top">
+                <span class="tip-number">04</span>
+                <span class="tip-tag">Sao lưu · Khôi phục</span>
+            </div>
+            <h2 class="tip-title">Bung Ghost Windows UEFI với Acronis True Image</h2>
+            <p class="tip-desc">Hướng dẫn khôi phục bản sao lưu Windows UEFI từ tệp TIB bằng Acronis True Image, lưu ý lựa chọn phân vùng EFI và Windows.</p>
+            <div class="tip-footer">
+                <span>📅 17/05/2024</span>
+                <span class="tip-open">Đọc hướng dẫn ↗</span>
+            </div>
+        </a>
+
+        <a class="tip-card" href="https://lehait.net/huong-dan-chia-o-cung-chuan-legacy-va-uefi/" target="_blank" rel="noopener noreferrer" aria-label="Đọc bài: Hướng dẫn chia ổ cứng chuẩn Legacy và UEFI">
+            <div class="tip-top">
+                <span class="tip-number">05</span>
+                <span class="tip-tag">Ổ cứng · MBR/GPT</span>
+            </div>
+            <h2 class="tip-title">Hướng dẫn chia ổ cứng chuẩn Legacy và UEFI</h2>
+            <p class="tip-desc">Tìm hiểu MBR/GPT và cách tạo phân vùng ổ cứng phù hợp khi cài Windows theo hai chế độ Legacy và UEFI.</p>
+            <div class="tip-footer">
+                <span>📅 15/06/2024 (cập nhật)</span>
+                <span class="tip-open">Đọc hướng dẫn ↗</span>
+            </div>
+        </a>
+
+        <a class="tip-card" href="https://lehait.net/huong-dan-tai-file-tren-google-drive-de-dang/" target="_blank" rel="noopener noreferrer" aria-label="Đọc bài: Hướng dẫn tải file trên Google Drive dễ dàng">
+            <div class="tip-top">
+                <span class="tip-number">06</span>
+                <span class="tip-tag">Internet · Google Drive</span>
+            </div>
+            <h2 class="tip-title">Hướng dẫn tải file trên Google Drive dễ dàng</h2>
+            <p class="tip-desc">Hướng dẫn thao tác tải tệp được chia sẻ trên Google Drive.</p>
+            <div class="tip-footer">
+                <span>📅 01/05/2024</span>
+                <span class="tip-open">Đọc hướng dẫn ↗</span>
+            </div>
+        </a>
+
+        <a class="tip-card" href="https://lehait.net/khac-phuc-loi-chia-se-may-in-tren-windows-10-11/" target="_blank" rel="noopener noreferrer" aria-label="Đọc bài: Khắc phục lỗi chia sẻ máy in trên Windows 10/11">
+            <div class="tip-top">
+                <span class="tip-number">07</span>
+                <span class="tip-tag">Windows · Máy in</span>
+            </div>
+            <h2 class="tip-title">Khắc phục lỗi chia sẻ máy in trên Windows 10/11</h2>
+            <p class="tip-desc">Các bước xử lý những sự cố thường gặp khi chia sẻ máy in qua mạng LAN trên Windows 10 và Windows 11.</p>
+            <div class="tip-footer">
+                <span>📅 16/01/2024</span>
+                <span class="tip-open">Đọc hướng dẫn ↗</span>
+            </div>
+        </a>
+
+        <a class="tip-card" href="https://lehait.net/thay-doi-ngay-het-han-mat-khau-trong-windows-10-11/" target="_blank" rel="noopener noreferrer" aria-label="Đọc bài: Thay đổi ngày hết hạn mật khẩu trong Windows 10/11">
+            <div class="tip-top">
+                <span class="tip-number">08</span>
+                <span class="tip-tag">Windows · Tài khoản</span>
+            </div>
+            <h2 class="tip-title">Thay đổi ngày hết hạn mật khẩu trong Windows 10/11</h2>
+            <p class="tip-desc">Tìm hiểu cách kiểm tra và thay đổi chính sách thời hạn mật khẩu tài khoản Windows.</p>
+            <div class="tip-footer">
+                <span>📅 15/05/2022</span>
+                <span class="tip-open">Đọc hướng dẫn ↗</span>
+            </div>
+        </a>
+
+        <a class="tip-card" href="https://lehait.net/bitlocker-la-gi-cach-su-dung-bitlocker-tren-windows/" target="_blank" rel="noopener noreferrer" aria-label="Đọc bài: BitLocker là gì? Cách sử dụng BitLocker trên Windows">
+            <div class="tip-top">
+                <span class="tip-number">09</span>
+                <span class="tip-tag">Windows · Bảo mật</span>
+            </div>
+            <h2 class="tip-title">BitLocker là gì? Cách sử dụng BitLocker trên Windows</h2>
+            <p class="tip-desc">Giới thiệu BitLocker và cách sử dụng tính năng mã hóa ổ đĩa để bảo vệ dữ liệu trên Windows.</p>
+            <div class="tip-footer">
+                <span>📅 13/02/2022</span>
+                <span class="tip-open">Đọc hướng dẫn ↗</span>
+            </div>
+        </a>
+
+        <a class="tip-card" href="https://lehait.net/huong-dan-cai-dat-windows-tren-may-tinh-cpu-the-he-moi/" target="_blank" rel="noopener noreferrer" aria-label="Đọc bài: Hướng dẫn cài đặt Windows trên máy tính CPU thế hệ mới">
+            <div class="tip-top">
+                <span class="tip-number">10</span>
+                <span class="tip-tag">Windows · Intel RST/VMD</span>
+            </div>
+            <h2 class="tip-title">Hướng dẫn cài đặt Windows trên máy tính CPU thế hệ mới</h2>
+            <p class="tip-desc">Xử lý tình trạng bộ cài Windows không nhận ổ cứng trên máy đời mới bằng cách bổ sung driver Intel RST/VMD phù hợp.</p>
+            <div class="tip-footer">
+                <span>📅 24/10/2021</span>
+                <span class="tip-open">Đọc hướng dẫn ↗</span>
+            </div>
+        </a>
+
+        <a class="tip-card" href="https://lehait.net/huong-dan-nap-mbr-va-pbr-cho-o-cung-chi-tiet/" target="_blank" rel="noopener noreferrer" aria-label="Đọc bài: Hướng dẫn nạp MBR và PBR cho ổ cứng chi tiết">
+            <div class="tip-top">
+                <span class="tip-number">11</span>
+                <span class="tip-tag">Ổ cứng · Boot</span>
+            </div>
+            <h2 class="tip-title">Hướng dẫn nạp MBR và PBR cho ổ cứng chi tiết</h2>
+            <p class="tip-desc">Tìm hiểu MBR và PBR cùng các bước nạp lại thông tin khởi động cho ổ cứng.</p>
+            <div class="tip-footer">
+                <span>📅 22/10/2017</span>
+                <span class="tip-open">Đọc hướng dẫn ↗</span>
+            </div>
+        </a>
+    </section>
+    <p class="tip-source">Nguồn bài viết: <a href="https://lehait.net/thu-thuat/" target="_blank" rel="noopener noreferrer">Lehait.net – Thủ Thuật</a>. Nội dung trên CuaBien247 là tiêu đề và mô tả ngắn; hướng dẫn đầy đủ được mở tại website tác giả.</p>
+    <script>
+    (function(){
+        var input=document.getElementById('tip-search');
+        var grid=document.getElementById('tip-grid');
+        var count=document.getElementById('tip-count');
+        if(!input||!grid||!count)return;
+        var cards=Array.prototype.slice.call(grid.querySelectorAll('.tip-card'));
+        function filter(){
+            var q=input.value.trim().toLocaleLowerCase('vi'),visible=0;
+            cards.forEach(function(card){
+                var match=card.textContent.toLocaleLowerCase('vi').includes(q);
+                card.hidden=!match;if(match)visible++;
+            });
+            count.textContent='Hiển thị '+visible+'/'+cards.length+' thủ thuật';
+        }
+        input.addEventListener('input',filter);filter();
+    })();
+    </script>
 </body>
 </html>
