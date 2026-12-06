@@ -152,7 +152,7 @@
     ["⌁","Tin học – Internet – IoT","Tai_Lieu/May_Tinh/TinHoc_Internet_IoT.htm"],
     ["⌨","Lập trình","Tai_Lieu/Lap_Trinh/Ngon_Ngu_Lap_Trinh.htm"],
     ["◎","Thiết kế website","Tai_Lieu/Thiet_Ke_Web/Thiet_Ke_Web.htm"],
-    ["⚙","Driver","Download_Drivers.htm"],
+    ["⚙","Thủ thuật","Download_Drivers.htm"],
     ["⇩","Phần mềm","Download_Phanmem.htm"]
   ];
   const ecosystemItems = [
