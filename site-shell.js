@@ -9,6 +9,8 @@
   const title = document.title.replace(/\s*[|–-]\s*CuaBien247.*$/i, "").trim() || "Không gian tri thức và công nghệ";
   const path = decodeURI(location.pathname).toLowerCase();
 
+  document.head.querySelectorAll('style,link[rel="stylesheet"]').forEach(node => { node.dataset.cbRouteStyle = "true"; });
+
   const style = document.createElement("style");
   style.textContent = `
     @import url('https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700;800&display=swap');
@@ -218,20 +220,157 @@
   backdrop.addEventListener("click",closeMenu);
   app.querySelectorAll(".cb-sidebar a").forEach(link=>link.addEventListener("click",closeMenu));
 
-  document.addEventListener("click",event=>{
-    if(event.defaultPrevented||event.button!==0||event.metaKey||event.ctrlKey||event.shiftKey||event.altKey)return;
-    const anchor=event.target.closest&&event.target.closest("a[href]");
-    if(!anchor||anchor.hasAttribute("download"))return;
-    const explicitTarget=anchor.getAttribute("target");
-    if(explicitTarget&&explicitTarget.toLowerCase()!=="_self")return;
-    const destination=new URL(anchor.href,document.baseURI);
-    const rootPath=root.pathname.endsWith("/")?root.pathname:root.pathname+"/";
-    if(destination.origin!==root.origin||!destination.pathname.startsWith(rootPath))return;
-    if(!/\\.(?:htm|html)$/i.test(destination.pathname))return;
+  const homeUrl = new URL("index.html", root);
+  let currentPageUrl = new URL(location.href);
+  const routeStyles = () => document.head.querySelectorAll("[data-cb-route-style]");
+  const rewriteAssetUrl = (value, base) => {
+    const raw = String(value || "").trim();
+    if (!raw || raw.startsWith("#") || /^(?:data:|blob:|https?:|\/\/|mailto:|tel:|javascript:)/i.test(raw)) return raw;
+    try { return new URL(raw, base).href; } catch (_) { return raw; }
+  };
+  const rewriteCssUrls = (css, base) => String(css)
+    .replace(/url\((\s*)(['"]?)(.*?)\2(\s*)\)/gi, (match, before, quote, value, after) => "url(" + before + quote + rewriteAssetUrl(value, base) + quote + after)
+    .replace(/@import\s+(['"])(.*?)\1/gi, (match, quote, value) => "@import " + quote + rewriteAssetUrl(value, base) + quote);
+  const rewritePageAssets = (container, base) => {
+    container.querySelectorAll("[href],[src],[poster],[action],[srcset],[style]").forEach(node => {
+      ["href","src","poster","action"].forEach(attr => {
+        if (node.hasAttribute(attr)) node.setAttribute(attr, rewriteAssetUrl(node.getAttribute(attr), base));
+      });
+      if (node.hasAttribute("srcset")) {
+        const value = node.getAttribute("srcset").split(",").map(part => {
+          const bits = part.trim().split(/\s+/);
+          bits[0] = rewriteAssetUrl(bits[0], base);
+          return bits.join(" ");
+        }).join(", ");
+        node.setAttribute("srcset", value);
+      }
+      if (node.hasAttribute("style")) node.setAttribute("style", rewriteCssUrls(node.getAttribute("style"), base));
+    });
+  };
+  const updateNavigation = destination => {
+    app.querySelectorAll(".cb-sidebar a[href]").forEach(link => {
+      const href = new URL(link.href, root);
+      const active = href.origin === destination.origin && href.pathname.toLowerCase() === destination.pathname.toLowerCase();
+      if (active) link.setAttribute("aria-current", "page");
+      else link.removeAttribute("aria-current");
+    });
+  };
+  const updatePageHeading = pageTitle => {
+    const cleanTitle = String(pageTitle || "CuaBien247").replace(/\s*[|–-]\s*CuaBien247.*$/i, "").trim() || "CuaBien247";
+    document.title = cleanTitle + " | CuaBien247";
+    const headingNode = app.querySelector(".cb-page-heading-wrap h1");
+    if (headingNode) headingNode.textContent = cleanTitle;
+  };
+  const runPageScripts = async (sourceDocument, base) => {
+    const scripts = Array.from(sourceDocument.querySelectorAll("script")).filter(oldScript => {
+      if (oldScript.type === "application/ld+json" || oldScript.type === "application/json") return false;
+      return !/site-shell\.js(?:[?#]|$)/i.test(oldScript.getAttribute("src") || "");
+    });
+    for (const oldScript of scripts) {
+      const script = document.createElement("script");
+      Array.from(oldScript.attributes).forEach(attr => {
+        if (attr.name !== "src" && attr.name !== "async" && attr.name !== "defer") script.setAttribute(attr.name, attr.value);
+      });
+      if (oldScript.src) {
+        script.src = rewriteAssetUrl(oldScript.getAttribute("src"), base);
+        script.async = false;
+        await new Promise(resolve => {
+          script.onload = resolve;
+          script.onerror = resolve;
+          document.body.appendChild(script);
+        });
+      } else {
+        script.textContent = oldScript.textContent;
+        document.body.appendChild(script);
+        if (script.type === "module") await new Promise(resolve => {
+          script.onload = resolve;
+          script.onerror = resolve;
+        });
+      }
+      script.dataset.cbRouteScript = "true";
+    }
+  };
+  const loadPage = async (destination, options = {}) => {
+    const push = options.push !== false;
+    if (destination.origin !== root.origin) return;
+    const rootPath = root.pathname.endsWith("/") ? root.pathname : root.pathname + "/";
+    if (!destination.pathname.startsWith(rootPath)) return;
+    page.setAttribute("aria-busy", "true");
+    const previousContent = page.innerHTML;
+    try {
+      const response = await fetch(destination.href, { credentials: "same-origin" });
+      if (!response.ok) throw new Error("HTTP " + response.status);
+      const html = await response.text();
+      const sourceDocument = new DOMParser().parseFromString(html, "text/html");
+      if (!sourceDocument.body) throw new Error("Không đọc được nội dung trang");
+      const fragment = document.createDocumentFragment();
+      const bodyClone = sourceDocument.body.cloneNode(true);
+      bodyClone.querySelectorAll("script").forEach(node => node.remove());
+      rewritePageAssets(bodyClone, destination);
+      while (bodyClone.firstChild) fragment.appendChild(bodyClone.firstChild);
+
+      routeStyles().forEach(node => node.remove());
+      sourceDocument.head.querySelectorAll('link[rel="stylesheet"],style').forEach(sourceStyle => {
+        const node = sourceStyle.cloneNode(true);
+        node.dataset.cbRouteStyle = "true";
+        if (node.tagName === "LINK") node.href = rewriteAssetUrl(sourceStyle.getAttribute("href"), destination);
+        else node.textContent = rewriteCssUrls(node.textContent, destination);
+        document.head.appendChild(node);
+      });
+
+      document.querySelectorAll("script[data-cb-route-script]").forEach(node => node.remove());
+      page.replaceChildren(fragment);
+      currentPageUrl = new URL(destination.href);
+      updatePageHeading(sourceDocument.title);
+      updateNavigation(destination);
+      closeMenu();
+      await runPageScripts(sourceDocument, destination);
+
+      if (push) {
+        const relative = destination.pathname.slice(rootPath.length) + destination.search;
+        history.pushState({ cuabienPage: destination.href }, "", "#/" + relative);
+      }
+      const firstHeading = page.querySelector("h1,.page-title,.featured-title");
+      if (firstHeading) firstHeading.classList.add("cb-page-heading");
+      window.scrollTo({ top: 0, behavior: "instant" });
+    } catch (error) {
+      page.innerHTML = previousContent;
+      console.error("CuaBien247 SPA navigation error:", error);
+      const notice = document.createElement("p");
+      notice.className = "cb-navigation-error";
+      notice.textContent = "Không thể tải nội dung này. Vui lòng thử lại. (" + error.message + ")";
+      page.prepend(notice);
+    } finally {
+      page.removeAttribute("aria-busy");
+    }
+  };
+
+  history.replaceState({ cuabienPage: location.href }, "", location.href);
+  document.addEventListener("click", event => {
+    if (event.defaultPrevented || event.button !== 0 || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
+    const anchor = event.target.closest && event.target.closest("a[href]");
+    if (!anchor || anchor.hasAttribute("download")) return;
+    const explicitTarget = anchor.getAttribute("target");
+    if (explicitTarget && explicitTarget.toLowerCase() !== "_self") return;
+    const destination = new URL(anchor.href, document.baseURI);
+    const rootPath = root.pathname.endsWith("/") ? root.pathname : root.pathname + "/";
+    if (destination.origin !== root.origin || !destination.pathname.startsWith(rootPath)) return;
+    if (!/\.(?:htm|html)$/i.test(destination.pathname)) return;
     event.preventDefault();
-    window.location.assign(destination.href);
+    loadPage(destination);
+  });
+  window.addEventListener("popstate", () => {
+    const saved = history.state && history.state.cuabienPage;
+    loadPage(saved ? new URL(saved) : homeUrl, { push: false });
   });
 
+  const initialRoute = location.hash.startsWith("#/") ? new URL(location.hash.slice(2), root) : null;
+  if (initialRoute && initialRoute.href !== currentPageUrl.href) loadPage(initialRoute, { push: false });
+  else {
+    const heading=page.querySelector("h1,.page-title,.featured-title");
+    if(heading) heading.classList.add("cb-page-heading");
+    updateNavigation(currentPageUrl);
+  }
   const heading=page.querySelector("h1,.page-title,.featured-title");
   if(heading) heading.classList.add("cb-page-heading");
 })();
