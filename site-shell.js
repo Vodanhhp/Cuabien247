@@ -154,6 +154,21 @@
     toggle.setAttribute("aria-expanded", String(open));
   });
 
+  // Internal HTML navigation stays in the same tab even on legacy pages using <base target="_blank">.
+  document.addEventListener("click", (event) => {
+    if (event.defaultPrevented || event.button !== 0 || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
+    const anchor = event.target.closest && event.target.closest("a[href]");
+    if (!anchor || anchor.hasAttribute("download")) return;
+    const explicitTarget = anchor.getAttribute("target");
+    if (explicitTarget && explicitTarget.toLowerCase() !== "_self") return;
+    const destination = new URL(anchor.href, document.baseURI);
+    const rootPath = root.pathname.endsWith("/") ? root.pathname : root.pathname + "/";
+    if (destination.origin !== root.origin || !destination.pathname.startsWith(rootPath)) return;
+    if (!/\\.(?:htm|html)$/i.test(destination.pathname)) return;
+    event.preventDefault();
+    window.location.assign(destination.href);
+  });
+
   const heading = page.querySelector("h1, .page-title, .featured-title");
   if (heading && !heading.closest(".home-hero")) {
     heading.classList.add("cb-page-heading");
