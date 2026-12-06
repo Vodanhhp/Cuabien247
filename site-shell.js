@@ -93,10 +93,10 @@
   app.id = "cuabien-app";
   const navItems = [
     ["⌂","Trang chủ","index.html"],
-    ["▤","Tài liệu","Tai_Lieu/Dien_Tu/Dien_Tu_Vi_Mach.htm"],
-    ["⇩","Phần mềm & Download","Download_Phanmem.htm"],
-    ["▣","Driver Windows","Download_Drivers.htm"],
-    ["▧","Windows","Download_Windows.htm"],
+    ["ϟ","Điện tử","Tai_Lieu/Dien_Tu/Dien_Tu_Vi_Mach.htm"],
+    ["⌘","Vi điều khiển","Tai_Lieu/Dien_Tu/Vi_Dieu_Khien/VDK_Arduino.htm"],
+    ["▣","Máy tính & IoT","Tai_Lieu/May_Tinh/TinHoc_Internet_IoT.htm"],
+    ["⇩","Kho tải","Download_Phanmem.htm"],
     ["✉","Liên hệ","LienHe.htm"]
   ];
   const nav = navItems.map(([icon,label,target]) => {
@@ -129,6 +129,12 @@
           <a href="${url("Tai_Lieu/May_Tinh/TinHoc_Internet_IoT.htm")}">Tin học – Internet – IoT</a>
           <a href="${url("Tai_Lieu/Lap_Trinh/Ngon_Ngu_Lap_Trinh.htm")}">Lập trình</a>
           <a href="${url("Tai_Lieu/Thiet_Ke_Web/Thiet_Ke_Web.htm")}">Thiết kế website</a>
+        </div></section>
+        <section class="cb-widget"><h2>Kho tải xuống</h2><div class="cb-quicklinks">
+          <a href="${url("Download_Windows.htm")}">Hệ điều hành Windows</a>
+          <a href="${url("Download_Drivers.htm")}">Driver phần cứng</a>
+          <a href="${url("Download_Phanmem.htm")}">Phần mềm tiện ích</a>
+          <a href="${url("Download_AntiVirus.htm")}">Phần mềm bảo mật</a>
         </div></section>
         <section class="cb-widget"><h2>Về CuaBien247</h2><p>Không gian chia sẻ tài liệu, kiến thức kỹ thuật và công cụ hữu ích dành cho cộng đồng yêu công nghệ.</p></section>
       </aside>
