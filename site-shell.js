@@ -352,6 +352,14 @@
     if (!anchor || anchor.hasAttribute("download")) return;
     const explicitTarget = anchor.getAttribute("target");
     if (explicitTarget && explicitTarget.toLowerCase() !== "_self") return;
+    const rawHref = anchor.getAttribute("href") || "";
+    // Hash routes must be handled explicitly; otherwise the browser appends them
+    // to whichever legacy HTML page is currently in the address bar.
+    if (rawHref.startsWith("#/")) {
+      event.preventDefault();
+      loadPage(new URL(rawHref.slice(2), root));
+      return;
+    }
     const destination = new URL(anchor.href, document.baseURI);
     const rootPath = root.pathname.endsWith("/") ? root.pathname : root.pathname + "/";
     if (destination.origin !== root.origin || !destination.pathname.startsWith(rootPath)) return;
